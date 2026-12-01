@@ -24,14 +24,16 @@ function visit(path, choices = {}) {
   };
   const window = {addEventListener() {}};
   const localStorage = {getItem: key => values.get(key), setItem: (key, val) => values.set(key, val)};
-  runInNewContext(code, {location, URL, URLSearchParams, document, localStorage, window});
+  runInNewContext(code, {location, URL, URLSearchParams, document, localStorage, window, console});
   return {
     window, document, values,
     allow() {
       const panel = document.body.children.find(e => e.tag === 'aside');
       panel.children.find(e => e.className === 'edl-analytics-actions').children.at(-1).onclick();
     },
-    follow(href) { handlers.click({target: {closest: () => ({href: new URL(href, root).href})}}); },
+    follow(href, type = 'click', button = 0) {
+      handlers[type]({type, button, target: {parentElement: {closest: () => ({href: new URL(href, root).href})}}});
+    },
     events() {
       return Array.from(window.edlAnalyticsLayer || [], row => Array.from(row)).filter(r => r[0] === 'event');
     },
@@ -43,7 +45,7 @@ test('Agency opt-in: one page view, hosted PDF, and only an accepted-enquiry sig
   assert.equal(v.events().length, 0);
   v.window.edlAnalytics.enquiryAccepted('galany-crm', 'enquiry');
   v.allow();
-  v.follow('digital-agency/hotel-consulting/hotel-consulting-en.pdf?name=secret');
+  v.follow('digital-agency/hotel-consulting/hotel-consulting-en.pdf?name=secret', 'auxclick', 1);
   v.window.edlAnalytics.enquiryAccepted('galany-crm', 'enquiry');
   assert.deepEqual(v.events().map(r => r[1]), ['page_view', 'file_download', 'generate_lead']);
   for (const [, , fields] of v.events()) {

@@ -57,6 +57,7 @@
       ...params, ...(debug ? {debug_mode: true} : {}),
       send_to: measurementId, page_location: locationWithoutQuery, page_referrer: referrer(),
     });
+    if (debug) console.info('[GA4 QA]', measurementId, name);
   }
   function referrer() {
     try {
@@ -186,9 +187,10 @@
     send('contact_click', {contact_method: method, contact_placement: placement === 'form' ? 'form' : 'link'});
   }
 
-  document.addEventListener('click', event => {
-    const anchor = event.target.closest?.('a[href]');
-    if (!anchor || event.defaultPrevented) return;
+  function trackLink(event) {
+    const target = event.target;
+    const anchor = (target.closest ? target : target.parentElement)?.closest('a[href]');
+    if (!anchor || (event.type === 'auxclick' && event.button !== 1)) return;
     const url = new URL(anchor.href);
     if (isMayim) {
       if (url.protocol === 'tel:') contactOpened('phone');
@@ -203,7 +205,10 @@
       file_extension: 'pdf',
       link_url: site + url.pathname,
     });
-  });
+  }
+  // Capture links before the browser hands off a download or external app.
+  document.addEventListener('click', trackLink, true);
+  document.addEventListener('auxclick', trackLink, true);
 
   if (isMayim) window.mvsAnalytics = {contactOpened};
   if (isAgency) window.edlAnalytics = {
