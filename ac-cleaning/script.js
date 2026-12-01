@@ -965,10 +965,12 @@ const formatLeadMessage = (lead) => {
 const openFallbackChannel = (lead, message) => {
   if (lead.contactPreference === "email" && lead.email && SETTINGS.ownerEmail) {
     const subject = encodeURIComponent(emailSubjects[currentLanguage] || emailSubjects.he);
+    window.mvsAnalytics?.contactOpened("email", "form");
     window.location.href = `mailto:${SETTINGS.ownerEmail}?subject=${subject}&body=${encodeURIComponent(message)}`;
     return;
   }
 
+  window.mvsAnalytics?.contactOpened("whatsapp", "form");
   window.open(`https://wa.me/${SETTINGS.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
 };
 

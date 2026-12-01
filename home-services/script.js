@@ -250,6 +250,7 @@
 
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(formatLeadMessage(form))}`;
     track("generate_lead", "whatsapp_form");
+    window.mvsAnalytics?.contactOpened("whatsapp", "form");
     window.open(url, "_blank", "noopener");
   });
 

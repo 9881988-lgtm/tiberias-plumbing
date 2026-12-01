@@ -1,11 +1,20 @@
 (() => {
   'use strict';
-  const measurementId = 'G-P6VFK6LL54';
   const site = 'https://9881988-lgtm.github.io';
-  const directory = '/tiberias-plumbing/digital-agency/';
-  if (!/^G-[A-Z0-9]+$/.test(measurementId) || location.origin !== site || !location.pathname.startsWith(directory)) return;
+  const root = '/tiberias-plumbing/';
+  const directory = root + 'digital-agency/';
+  if (location.origin !== site || !location.pathname.startsWith(root)) return;
+  const subpath = location.pathname.slice(root.length).replace(/(^|\/)index\.html$/, '$1');
+  const isAgency = location.pathname.startsWith(directory);
+  const isMayim = /^$|^(home-services|ac-cleaning|solar-boilers)\//.test(subpath);
+  if (!isAgency && !isMayim) return;
+  const measurementId = isAgency ? 'G-P6VFK6LL54' : 'G-NXNGMW4ZWN';
+  const query = new URLSearchParams(location.search);
+  const debug = query.get('ga4_debug') === '1' && query.get('utm_source') === 'analytics_qa';
 
-  const key = 'edl-analytics-choice';
+  const key = isAgency ? 'edl-analytics-choice' : 'mvs-analytics-choice';
+  const cookiePrefix = isAgency ? 'edl' : 'mvs';
+  const cookiePath = isAgency ? directory : root;
   const disableKey = 'ga-disable-' + measurementId;
   const layer = 'edlAnalyticsLayer';
   const stylesheet = new URL('analytics.css?v=1', document.currentScript.src);
@@ -16,6 +25,12 @@
     en: ['Website analytics', 'With your permission, Google Analytics measures page views, PDF downloads and confirmed enquiries. Your form details are not sent to analytics.', 'Allow analytics', 'Decline', 'Analytics settings'],
     fr: ['Mesure d’audience', 'Avec votre accord, Google Analytics mesure les vues de pages, les téléchargements PDF et les demandes confirmées. Les données du formulaire ne sont pas envoyées à cet outil.', 'Autoriser la mesure', 'Refuser', 'Préférences de mesure'],
     el: ['Στατιστικά ιστοτόπου', 'Με τη συγκατάθεσή σας, το Google Analytics μετρά προβολές σελίδων, λήψεις PDF και επιβεβαιωμένα αιτήματα. Τα στοιχεία της φόρμας δεν αποστέλλονται στο εργαλείο ανάλυσης.', 'Αποδοχή στατιστικών', 'Απόρριψη', 'Ρυθμίσεις στατιστικών'],
+  };
+  const mayimDescription = {
+    ru: 'С вашего согласия Google Analytics измеряет просмотры страниц, скачивания PDF и нажатия на кнопки связи. Содержимое заявок не передаётся.',
+    he: 'בהסכמתכם, Google Analytics מודד צפיות בדפים, הורדות PDF ולחיצות על כפתורי יצירת קשר. תוכן הפניות אינו נשלח לשירות המדידה.',
+    en: 'With your permission, Google Analytics measures page views, PDF downloads and contact clicks. Enquiry details are not sent.',
+    fr: 'Avec votre accord, Google Analytics mesure les vues, les téléchargements PDF et les clics de contact. Le contenu des demandes n’est pas transmis.',
   };
   const [heading, description, allow, decline, preferences] = strings[language] || strings.en;
   const disclosures = {
@@ -39,7 +54,8 @@
   function send(name, params = {}) {
     if (!configured || choice !== 'allow') return;
     tag('event', name, {
-      ...params, send_to: measurementId, page_location: locationWithoutQuery, page_referrer: referrer(),
+      ...params, ...(debug ? {debug_mode: true} : {}),
+      send_to: measurementId, page_location: locationWithoutQuery, page_referrer: referrer(),
     });
   }
   function referrer() {
@@ -57,19 +73,19 @@
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
-        cookie_prefix: 'edl',
+        cookie_prefix: cookiePrefix,
         cookie_domain: location.hostname,
         cookie_expires: 60 * 60 * 24 * 90,
-        cookie_path: directory,
+        cookie_path: cookiePath,
         page_location: locationWithoutQuery,
         page_referrer: referrer(),
       };
       // Pass only campaign slugs; the raw URL and referral path can contain personal data.
-      const query = new URLSearchParams(location.search);
       for (const [utm, field] of [['source','source'],['medium','medium'],['campaign','name']]) {
         const value = query.get('utm_' + utm);
         if (shortSlug(value)) config['campaign_' + field] = value;
       }
+      if (debug) config.debug_mode = true;
       // Google Tag Manager can initialise the destination before the ID-specific config.
       // Seed the same settings on this separate data layer before the tag is loaded.
       tag('set', config);
@@ -92,8 +108,9 @@
     if (next === 'allow') enable();
     else {
       window[disableKey] = true;
-      for (const name of ['edl_ga', 'edl_ga_' + measurementId.slice(2)]) {
-        const expiry = '=; Max-Age=0; Path=' + directory + '; Secure; SameSite=Lax';
+      for (const suffix of ['ga', 'ga_' + measurementId.slice(2)]) {
+        const name = cookiePrefix + '_' + suffix;
+        const expiry = '=; Max-Age=0; Path=' + cookiePath + '; Secure; SameSite=Lax';
         document.cookie = name + expiry;
         document.cookie = name + expiry + '; Domain=' + location.hostname;
       }
@@ -115,11 +132,11 @@
     const controls = make('div', '', 'edl-analytics-controls');
     settings = make('button', preferences);
     settings.setAttribute('aria-expanded', 'false');
-    settings.setAttribute('aria-controls', 'edl-analytics-choice');
     controls.append(settings);
     document.body.append(controls);
     panel = make('aside', '', 'edl-analytics-panel');
-    panel.id = 'edl-analytics-choice';
+    panel.id = key;
+    settings.setAttribute('aria-controls', key);
     panel.setAttribute('aria-label', heading);
     panel.hidden = choice === 'allow' || choice === 'decline';
     settings.setAttribute('aria-expanded', String(!panel.hidden));
@@ -145,7 +162,7 @@
     const detailsLink = make('span');
     detailsLink.append(policy);
     details.append(detailsLink);
-    panel.append(make('strong', heading), make('p', description), actions, details);
+    panel.append(make('strong', heading), make('p', isMayim ? mayimDescription[language] || mayimDescription.en : description), actions, details);
     document.body.append(panel);
     let openedFromSettings = false;
     settings.onclick = () => {
@@ -164,11 +181,23 @@
     update(choice);
   }
 
+  function contactOpened(method, placement) {
+    if (!['whatsapp', 'phone', 'email'].includes(method)) return;
+    send('contact_click', {contact_method: method, contact_placement: placement === 'form' ? 'form' : 'link'});
+  }
+
   document.addEventListener('click', event => {
     const anchor = event.target.closest?.('a[href]');
     if (!anchor || event.defaultPrevented) return;
     const url = new URL(anchor.href);
-    if (url.origin !== site || !url.pathname.startsWith(directory) || !/\.pdf$/i.test(url.pathname)) return;
+    if (isMayim) {
+      if (url.protocol === 'tel:') contactOpened('phone');
+      else if (url.protocol === 'mailto:') contactOpened('email');
+      else if (url.origin === 'https://wa.me' || url.origin === 'https://api.whatsapp.com') contactOpened('whatsapp');
+    }
+    const allowedPdf = isAgency ? url.pathname.startsWith(directory) :
+      /^(home-services|ac-cleaning|solar-boilers|assets)\//.test(url.pathname.slice(root.length));
+    if (url.origin !== site || !url.pathname.startsWith(root) || !allowedPdf || !/\.pdf$/i.test(url.pathname)) return;
     send('file_download', {
       file_name: url.pathname.split('/').pop(),
       file_extension: 'pdf',
@@ -176,7 +205,8 @@
     });
   });
 
-  window.edlAnalytics = {
+  if (isMayim) window.mvsAnalytics = {contactOpened};
+  if (isAgency) window.edlAnalytics = {
     enquiryAccepted(product, intent) {
       send('generate_lead', {
         lead_product: shortSlug(product) ? product : 'unspecified',

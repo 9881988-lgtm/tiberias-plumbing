@@ -812,10 +812,12 @@ const openFallbackChannel = (lead, message) => {
       currentLanguage === "fr" ? "Demande de chauffe-eau solaire dans le nord d'Israël" :
       "Заявка на солнечный бойлер в Тверии"
     );
+    window.mvsAnalytics?.contactOpened("email", "form");
     window.location.href = `mailto:${SETTINGS.ownerEmail}?subject=${subject}&body=${encodeURIComponent(message)}`;
     return;
   }
 
+  window.mvsAnalytics?.contactOpened("whatsapp", "form");
   window.open(`https://wa.me/${SETTINGS.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
 };
 
