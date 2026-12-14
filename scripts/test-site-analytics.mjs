@@ -89,3 +89,14 @@ test('Other sites and declined analytics do not load the tag', () => {
   assert.equal(v.document.head.children.some(e => e.tag === 'script'), false);
   assert.equal(v.events().length, 0);
 });
+
+test('Mayim counts only accepted service enquiries in its own property', () => {
+  const v = visit('ac-cleaning/');
+  v.window.mvsAnalytics.enquiryAccepted('ac-cleaning');
+  v.allow();
+  v.window.mvsAnalytics.enquiryAccepted('private-input');
+  v.window.mvsAnalytics.enquiryAccepted('ac-cleaning');
+  assert.deepEqual(v.events().map(r => r[1]), ['page_view', 'generate_lead']);
+  assert.equal(v.events()[1][2].lead_product, 'ac-cleaning');
+  assert.equal(v.events()[1][2].send_to, mayimId);
+});

@@ -18,7 +18,7 @@ const translations = {
     selectorItTitle: "App Store · אתרים · שיווק",
     servicesKicker: "אתר 01 · שירותים בטבריה",
     servicesTitle: "שירותי בית מקצועיים בטבריה",
-    servicesLead: "עמוד ממוקד שמוביל לקוחות לשיחה או WhatsApp: מזגן נקי, מזגן מותקן נכון, דוד שמש מחובר ותשתית מים מסודרת.",
+    servicesLead: "הפרטים והייעוץ נמצאים בעמודי השירות: ניקוי מזגנים, דודי שמש ואינסטלציה.",
     tabAc: "ניקוי והתקנת מזגנים",
     tabSolar: "דודי שמש ואינסטלציה",
     acKicker: "ניקוי והתקנת מזגנים",
@@ -39,8 +39,8 @@ const translations = {
     pvService: "שטיפת פאנלים לתחנות כוח סולאריות",
     proof1Title: "מקומי בטבריה",
     proof1Text: "שירות ממוקד לתושבי העיר והסביבה הקרובה, עם תיאום ישיר מול בעל המקצוע.",
-    proof2Title: "WhatsApp מהיר",
-    proof2Text: "אפשר לבחור שירות או לשלוח תמונה ולקבל הערכת מחיר לפני הגעה.",
+    proof2Title: "ייעוץ באתר או בטלפון",
+    proof2Text: "אפשר לבקש הערכת מחיר לפני הגעה.",
     proof3Title: "מחירים ברורים",
     proof3Text: "הצעות התחלתיות מובנות והסבר מראש על מה שמשפיע על המחיר.",
     itKicker: "אתר 02 · IT ומוצרים דיגיטליים",
@@ -65,6 +65,8 @@ const translations = {
     contactKicker: "קשר",
     contactTitle: "אותו צוות, שתי ויטרינות: שירות מקומי ומוצרים דיגיטליים",
     contactText: "לשירותי בית בטבריה התקשרו למספר +972-55-507-1400. לשיתופי פעולה, IT, אתרים ואפליקציות אפשר לכתוב גם במייל.",
+    onlineConsultation: "ייעוץ אונליין",
+    mayimSite: "לאתר מים ושמש",
     phoneLabel: "טלפון שירותים",
     footerText: "ויטרינה רב-לשונית לשירותים, אפליקציות ושיווק"
   },
@@ -87,7 +89,7 @@ const translations = {
     selectorItTitle: "App Store · Websites · Marketing",
     servicesKicker: "Website 01 · Tiberias services",
     servicesTitle: "Professional home services in Tiberias",
-    servicesLead: "A focused path to a call or WhatsApp: a clean and properly installed air conditioner, a connected solar boiler and reliable water lines.",
+    servicesLead: "Service details and enquiries: air conditioner cleaning, solar water heaters and plumbing.",
     tabAc: "AC cleaning & installation",
     tabSolar: "Solar boilers & plumbing",
     acKicker: "Air-conditioner cleaning and installation",
@@ -108,8 +110,8 @@ const translations = {
     pvService: "Solar panel washing for power plants",
     proof1Title: "Local in Tiberias",
     proof1Text: "Focused service for the city and nearby area, with direct coordination with the professional.",
-    proof2Title: "Fast WhatsApp",
-    proof2Text: "Choose a service or send a photo to get an estimate before the visit.",
+    proof2Title: "Online or phone enquiries",
+    proof2Text: "Ask for an estimate before the visit.",
     proof3Title: "Clear pricing",
     proof3Text: "Straightforward starting offers and a clear explanation of what affects the final price.",
     itKicker: "Website 02 · IT and digital products",
@@ -134,6 +136,8 @@ const translations = {
     contactKicker: "Contact",
     contactTitle: "One team, two showcases: local services and digital products",
     contactText: "For home services in Tiberias, call +972-55-507-1400. For IT, websites, apps and partnerships, email us as well.",
+    onlineConsultation: "Online consultant",
+    mayimSite: "Mayim VeShemesh website",
     phoneLabel: "Service phone",
     footerText: "A multilingual showcase for services, apps and marketing"
   },
@@ -156,7 +160,7 @@ const translations = {
     selectorItTitle: "App Store · Сайты · Маркетинг",
     servicesKicker: "Сайт 01 · Услуги в Тверии",
     servicesTitle: "Профессиональные услуги для дома в Тверии",
-    servicesLead: "Понятный путь к звонку или WhatsApp: чистый и правильно установленный кондиционер, подключённый солнечный бойлер и аккуратная разводка воды.",
+    servicesLead: "Описания и заявки на отдельных страницах: мойка кондиционеров, солнечные бойлеры и сантехника.",
     tabAc: "Мойка и установка кондиционеров",
     tabSolar: "Солнечные бойлеры и сантехника",
     acKicker: "Мойка и установка кондиционеров",
@@ -177,8 +181,8 @@ const translations = {
     pvService: "Мойка панелей солнечных электростанций",
     proof1Title: "Работаем в Тверии",
     proof1Text: "Услуги для жителей города и ближайших районов, прямое согласование с мастером.",
-    proof2Title: "Быстрый WhatsApp",
-    proof2Text: "Можно сразу выбрать услугу или отправить фото и заранее получить оценку.",
+    proof2Title: "Консультация на сайте или по телефону",
+    proof2Text: "Можно запросить предварительную оценку.",
     proof3Title: "Понятные цены",
     proof3Text: "Чёткие стартовые предложения и объяснение того, что влияет на окончательную стоимость.",
     itKicker: "Сайт 02 · IT и цифровые продукты",
@@ -203,6 +207,8 @@ const translations = {
     contactKicker: "Контакты",
     contactTitle: "Одна команда, две витрины: местные услуги и цифровые продукты",
     contactText: "По услугам для дома в Тверии звоните +972-55-507-1400. По IT, сайтам, приложениям и сотрудничеству можно также написать на почту.",
+    onlineConsultation: "Онлайн-консультант",
+    mayimSite: "Сайт Mayim VeShemesh",
     phoneLabel: "Телефон услуг",
     footerText: "Многоязычная витрина услуг, приложений и маркетинга"
   }
@@ -229,6 +235,12 @@ const applyLanguage = (language, updateAddress = true) => {
   document.documentElement.lang = selected;
   document.querySelectorAll("[data-local-service]").forEach(link => {
     link.href = link.dataset.localService + (selected === "he" ? "" : selected + "/");
+  });
+  document.querySelectorAll('[data-mayim-lead]').forEach(link => {
+    const url = new URL(link.dataset.mayimLead, location.href);
+    if (selected !== 'he') url.searchParams.set('lang', selected);
+    url.hash = 'lead';
+    link.href = url.href;
   });
   document.documentElement.dir = meta.dir;
   document.title = dictionary.pageTitle;

@@ -1,6 +1,4 @@
 (function () {
-  const phone = "972533613100";
-  const displayPhone = "+972-53-361-31-00";
 
   const translations = {
     he: {
@@ -10,7 +8,7 @@
       navLead: "הזמנה",
       navFaq: "שאלות",
       languageButton: "Русский",
-      heroEyebrow: "טבריה · מענה מהיר ב-WhatsApp",
+      heroEyebrow: "טבריה וצפון ישראל",
       heroTitle: "דודי שמש, ניקוי מזגנים ועבודות קטנות",
       heroLead: "התקנת דודי שמש, ניקוי וחיטוי מזגנים ועבודות אינסטלציה בטבריה ובצפון.",
       bookButton: "לקבלת הצעת מחיר",
@@ -19,7 +17,7 @@
       badgeLang: "עברית / Русский",
       servicesEyebrow: "מה אפשר להזמין",
       servicesTitle: "שירותי בית שמתאימים בדיוק לחיפושים שלכם בגוגל",
-      servicesLead: "בחרו את השירות הדרוש, שלחו כתובת ותמונה אם יש, ונחזור עם זמינות ומחיר לפי העבודה בפועל.",
+      servicesLead: "בחרו את השירות הדרוש, ונחזור אליכם עם זמינות ומחיר לפי פרטי העבודה.",
       solarPill: "הצעת מחיר לפי פרטי העבודה",
       solarTitle: "התקנת דוד שמש קומפלט",
       solarText: "מכירה והתקנה של דוד שמש, החלפה, קולטים, חיבורי מים ובדיקת מערכת. פתרון מסודר לבית פרטי, דירה או יחידת אירוח.",
@@ -34,22 +32,13 @@
       pvSummary: "שטיפת פאנלים בשדות סולאריים ועל גגות מסחריים. הצעה לפי הספק, גישה ותדירות.",
       repairText: "תלייה, הרכבה, תיקונים, החלפות קטנות, סידור בעיות נקודתיות ועבודות תחזוקה לבית ולעסק קטן.",
       leadEyebrow: "בקשה מהירה",
-      leadTitle: "השאירו פרטים ונחזור עם מחיר וזמן הגעה",
-      leadText: "אפשר גם ללחוץ WhatsApp ולשלוח לנו ישירות: איזה שירות צריך, כתובת בטבריה, ותמונה אם היא עוזרת להבין את העבודה.",
+      leadTitle: "ישירות לעמוד השירות",
+      leadText: "בחרו שירות כדי לפתוח את העמוד המתאים, או התקשרו אלינו.",
       check1: "שירות בטבריה בלבד",
       check2: "מענה בעברית וברוסית",
       check3: "דודי שמש, מזגנים ותיקונים קטנים במקום אחד",
-      fieldService: "איזה שירות צריך?",
       optionSolar: "התקנת דוד שמש",
       optionAc: "ניקוי / שטיפת מזגן",
-      optionRepairs: "עבודות קטנות בבית",
-      fieldName: "שם",
-      fieldPhone: "טלפון",
-      fieldAddress: "כתובת / עיר / שכונה",
-      fieldNotes: "תיאור קצר",
-      notesPlaceholder: "לדוגמה: דוד 150 ליטר, מזגן עם ריח, תליית מדף, תיקון קטן",
-      submitButton: "שליחת בקשה ב-WhatsApp",
-      formNote: "אפשר לשלוח גם רק בחירת שירות. הטופס פותח הודעת WhatsApp מוכנה, ללא חיוב באתר.",
       termsEyebrow: "מתאים לחיפושים",
       termsTitle: "אם חיפשתם אחד מהשירותים האלה, הגעתם למקום הנכון",
       faqEyebrow: "שאלות",
@@ -59,7 +48,8 @@
       faq2Q: "אפשר להזמין כמה עבודות יחד?",
       faq2A: "כן. למשל ניקוי מזגן ותיקון קטן באותה הגעה, או בדיקת דוד שמש יחד עם עבודה קטנה בבית.",
       faq3Q: "איך נקבע המחיר?",
-      faq3A: "הצעת המחיר נקבעת לפי סוג העבודה, הגישה, החומרים ומספר היחידות."
+      faq3A: "הצעת המחיר נקבעת לפי סוג העבודה, הגישה, החומרים ומספר היחידות.",
+      callService: "התקשרו אלינו",
     },
     ru: {
       brandTitle: "Майм ве-Шемеш",
@@ -68,7 +58,7 @@
       navLead: "Заявка",
       navFaq: "Вопросы",
       languageButton: "עברית",
-      heroEyebrow: "Тверия · быстрый ответ в WhatsApp",
+      heroEyebrow: "Тверия и север Израиля",
       heroTitle: "Солнечные бойлеры, мойка кондиционеров и мелкий ремонт",
       heroLead: "Установка солнечных бойлеров, мойка и обеззараживание кондиционеров и сантехнические работы в Тверии и на севере.",
       bookButton: "Получить цену",
@@ -77,7 +67,7 @@
       badgeLang: "Русский / עברית",
       servicesEyebrow: "Что можно заказать",
       servicesTitle: "Услуги, которые обычно ищут в Google",
-      servicesLead: "Выберите нужную услугу, отправьте адрес и фото, если оно поможет, и мы ответим по цене и ближайшему времени.",
+      servicesLead: "Выберите услугу, и мы уточним стоимость и доступные даты по деталям заявки.",
       solarPill: "Расчёт по деталям работы",
       solarTitle: "Установка солнечного бойлера",
       solarText: "Продажа и установка солнечного бойлера, замена, коллекторы, водяные подключения и проверка системы. Для дома, квартиры или гостевой единицы.",
@@ -92,22 +82,13 @@
       pvSummary: "Мойка наземных станций и коммерческих крыш. Смета с учётом мощности, доступа и числа выездов.",
       repairText: "Навеска, сборка, небольшие замены, локальные исправления и простые работы по обслуживанию дома или малого бизнеса.",
       leadEyebrow: "Быстрая заявка",
-      leadTitle: "Оставьте данные, и мы ответим по цене и времени выезда",
-      leadText: "Можно нажать WhatsApp и сразу написать: какая услуга нужна, адрес в Тверии и приложить фото, если оно поможет оценить работу.",
+      leadTitle: "Перейдите на страницу нужной услуги",
+      leadText: "Выберите услугу ниже или позвоните нам.",
       check1: "Выезд только в Тверии",
       check2: "Отвечаем на русском и иврите",
       check3: "Бойлеры, кондиционеры и мелкий ремонт в одном месте",
-      fieldService: "Какая услуга нужна?",
       optionSolar: "Установка солнечного бойлера",
       optionAc: "Мойка / чистка кондиционера",
-      optionRepairs: "Мелкий ремонт дома",
-      fieldName: "Имя",
-      fieldPhone: "Телефон",
-      fieldAddress: "Адрес / город / район",
-      fieldNotes: "Короткое описание",
-      notesPlaceholder: "Например: бойлер 150 литров, запах из кондиционера, повесить полку, мелкий ремонт",
-      submitButton: "Отправить заявку в WhatsApp",
-      formNote: "Можно отправить только выбранную услугу. Форма открывает готовое сообщение WhatsApp, оплата на сайте не выполняется.",
       termsEyebrow: "Подходит под поиски",
       termsTitle: "Если вы искали одну из этих услуг, вы попали по адресу",
       faqEyebrow: "Вопросы",
@@ -117,7 +98,8 @@
       faq2Q: "Можно заказать несколько работ вместе?",
       faq2A: "Да. Например, чистку кондиционера и мелкий ремонт за один выезд, или проверку солнечного бойлера вместе с небольшой работой дома.",
       faq3Q: "Как определяется цена?",
-      faq3A: "Предложение зависит от вида работы, доступа, материалов и количества единиц."
+      faq3A: "Предложение зависит от вида работы, доступа, материалов и количества единиц.",
+      callService: "Позвонить",
     }
   };
 
@@ -129,6 +111,7 @@
   };
 
   let currentLanguage = getInitialLanguage();
+  const initialServiceLanguage = new URLSearchParams(window.location.search).get("lang");
 
   const track = (action, label) => {
     if (typeof window.gtag === "function") {
@@ -139,34 +122,20 @@
     }
   };
 
-  const whatsappMessage = () => {
-    if (currentLanguage === "ru") {
-      return [
-        "Здравствуйте! Хочу получить цену на услугу в Тверии.",
-        `Телефон: ${displayPhone}`,
-        "Интересует: солнечный бойлер / мойка кондиционера / мелкий ремонт."
-      ].join("\n");
-    }
-
-    return [
-      "שלום, אשמח לקבל הצעת מחיר לשירות בטבריה.",
-      `טלפון: ${displayPhone}`,
-      "השירות: דוד שמש / ניקוי מזגן / עבודות קטנות."
-    ].join("\n");
-  };
-
-  const updateWhatsAppLinks = () => {
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(whatsappMessage())}`;
-    document.querySelectorAll("[data-whatsapp-link]").forEach((link) => {
-      link.setAttribute("href", url);
-    });
-  };
-
   const applyLanguage = (language) => {
     currentLanguage = language;
     const dictionary = translations[language];
     document.querySelectorAll("[data-local-service]").forEach(link => {
       link.href = link.dataset.localService + (language === "ru" ? "ru/" : "");
+    });
+    document.querySelectorAll('[data-mayim-service]').forEach(link => {
+      const serviceLanguage = language === 'ru' ? 'ru' : (['en','fr'].includes(initialServiceLanguage) ? initialServiceLanguage : '');
+      const url = new URL(link.dataset.mayimService, window.location.href);
+      const source = new URLSearchParams(window.location.search);
+      for (const [key, val] of source) if (key.startsWith('utm_')) url.searchParams.set(key, val);
+      if (serviceLanguage) url.searchParams.set('lang', serviceLanguage);
+      if (link.dataset.anchor) url.hash = link.dataset.anchor;
+      link.href = url.href;
     });
     document.documentElement.lang = language === "ru" ? "ru-IL" : "he";
     document.documentElement.dir = language === "ru" ? "ltr" : "rtl";
@@ -194,45 +163,6 @@
     }
     const nextUrl = `${window.location.pathname}${params.toString() ? `?${params}` : ""}${window.location.hash}`;
     window.history.replaceState({}, "", nextUrl);
-    updateWhatsAppLinks();
-  };
-
-  const formatLeadMessage = (form) => {
-    const formData = new FormData(form);
-    const selectedService = form.querySelector("select[name='service']")?.selectedOptions[0]?.textContent.trim() || "";
-    const optionalFields = currentLanguage === "ru"
-      ? [
-          ["Имя", formData.get("name")],
-          ["Телефон", formData.get("phone")],
-          ["Адрес / район", formData.get("address")],
-          ["Описание", formData.get("notes")]
-        ]
-      : [
-          ["שם", formData.get("name")],
-          ["טלפון", formData.get("phone")],
-          ["כתובת / שכונה", formData.get("address")],
-          ["תיאור", formData.get("notes")]
-        ];
-    const optionalLines = optionalFields
-      .map(([label, value]) => [label, String(value || "").trim()])
-      .filter(([, value]) => value)
-      .map(([label, value]) => `${label}: ${value}`);
-
-    if (currentLanguage === "ru") {
-      return [
-        "Здравствуйте! Хочу получить цену на услугу в Тверии.",
-        `Услуга: ${selectedService}`,
-        ...optionalLines,
-        "Лендинг: https://9881988-lgtm.github.io/tiberias-plumbing/home-services/"
-      ].join("\n");
-    }
-
-    return [
-      "שלום, אשמח לקבל הצעת מחיר לשירות בטבריה.",
-      `שירות: ${selectedService}`,
-      ...optionalLines,
-      "קישור: https://9881988-lgtm.github.io/tiberias-plumbing/home-services/"
-    ].join("\n");
   };
 
   document.querySelector("[data-language-toggle]")?.addEventListener("click", () => {
@@ -240,19 +170,6 @@
     track("language_toggle", currentLanguage);
   });
 
-  document.querySelector("[data-lead-form]")?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(formatLeadMessage(form))}`;
-    track("generate_lead", "whatsapp_form");
-    window.mvsAnalytics?.contactOpened("whatsapp", "form");
-    window.open(url, "_blank", "noopener");
-  });
 
   document.querySelectorAll("[data-track]").forEach((node) => {
     node.addEventListener("click", () => {

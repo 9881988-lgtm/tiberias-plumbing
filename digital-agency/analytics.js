@@ -210,7 +210,14 @@
   document.addEventListener('click', trackLink, true);
   document.addEventListener('auxclick', trackLink, true);
 
-  if (isMayim) window.mvsAnalytics = {contactOpened};
+  if (isMayim) window.mvsAnalytics = {
+    contactOpened,
+    enquiryAccepted(product) {
+      if (['ac-cleaning', 'solar-boilers'].includes(product)) {
+        send('generate_lead', {lead_product: product, lead_intent: 'enquiry'});
+      }
+    },
+  };
   if (isAgency) window.edlAnalytics = {
     enquiryAccepted(product, intent) {
       send('generate_lead', {
