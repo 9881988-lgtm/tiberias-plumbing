@@ -1,6 +1,6 @@
 const translations = {
   he: {
-    title: "ניקוי וחיטוי מזגנים מחדרה ועד הצפון | +972-55-507-1400",
+    title: "ניקוי וחיטוי מזגנים מחדרה ועד הצפון | +972-53-361-3100",
     description: "ניקוי אקספרס עם חיטוי או ניקוי מלא עם פירוק ושטיפה. סוג הטיפול נקבע לפי מצב המזגן. שלחו תמונה, יישוב ותיאור קצר כדי שנוכל להכין הצעה מותאמת.",
     brandTitle: "מים ושמש",
     brandSubtitle: "ניקוי מזגנים",
@@ -80,7 +80,7 @@ const translations = {
     callConsultant: "התקשרו אלינו",
   },
   ru: {
-    title: "Мойка и дезинфекция кондиционеров от Хадеры по северу Израиля | +972-55-507-1400",
+    title: "Мойка и дезинфекция кондиционеров от Хадеры по северу Израиля | +972-53-361-3100",
     description: "Экспресс-мойка с обеззараживанием или полная мойка с разборкой. Выбираем способ по состоянию кондиционера. Пришлите фото, населённый пункт и краткое описание для индивидуального расчёта.",
     brandTitle: "Маим ве-Шемеш",
     brandSubtitle: "Мойка кондиционеров",
@@ -160,7 +160,7 @@ const translations = {
     callConsultant: "Позвонить",
   },
   en: {
-    title: "AC Cleaning and Disinfection from Hadera Across Northern Israel | +972-55-507-1400",
+    title: "AC Cleaning and Disinfection from Hadera Across Northern Israel | +972-53-361-3100",
     description: "Express cleaning with disinfection or a full wash with dismantling. The right option depends on the unit’s condition. Send a photo, town and a brief description so we can prepare a tailored quote.",
     brandTitle: "Mayim VeShemesh",
     brandSubtitle: "AC cleaning",
@@ -240,7 +240,7 @@ const translations = {
     callConsultant: "Call us",
   },
   fr: {
-    title: "Nettoyage et désinfection de climatiseurs de Hadera au nord d'Israël | +972-55-507-1400",
+    title: "Nettoyage et désinfection de climatiseurs de Hadera au nord d'Israël | +972-53-361-3100",
     description: "Nettoyage express avec désinfection ou lavage complet avec démontage. Le choix dépend de l’état de l’appareil. Envoyez une photo, la commune et une courte description pour un devis personnalisé.",
     brandTitle: "Mayim VeShemesh",
     brandSubtitle: "Nettoyage de climatiseurs",
@@ -375,6 +375,10 @@ const applyLanguage = (language) => {
 document.querySelectorAll("[data-language-option]").forEach((button) => {
   button.addEventListener("click", () => {
     applyLanguage(button.dataset.languageOption);
+    const url = new URL(location.href);
+    if (currentLanguage === 'he') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', currentLanguage);
+    history.replaceState(null, '', url);
   });
 });
 
@@ -394,7 +398,7 @@ if (copyButton) {
         if (label) label.textContent = translations[currentLanguage].copyButton;
       }, 1800);
     } catch {
-      window.location.href = `tel:${number.replace(/\s/g, "")}`;
+      window.prompt(translations[currentLanguage].copyButton, number);
     }
   });
 }

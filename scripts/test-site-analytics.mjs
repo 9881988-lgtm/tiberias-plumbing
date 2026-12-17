@@ -31,8 +31,9 @@ function visit(path, choices = {}) {
       const panel = document.body.children.find(e => e.tag === 'aside');
       panel.children.find(e => e.className === 'edl-analytics-actions').children.at(-1).onclick();
     },
-    follow(href, type = 'click', button = 0) {
-      handlers[type]({type, button, target: {parentElement: {closest: () => ({href: new URL(href, root).href})}}});
+    follow(href, type = 'click', button = 0, ai = false) {
+      const link = {href: new URL(href, root).href, hasAttribute: name => ai && name === 'data-ai'};
+      handlers[type]({type, button, target: {parentElement: {closest: () => link}}});
     },
     events() {
       return Array.from(window.edlAnalyticsLayer || [], row => Array.from(row)).filter(r => r[0] === 'event');
@@ -66,8 +67,10 @@ test('Mayim: independent consent, GA4 destination, and contact clicks without pa
     v.allow();
     v.follow('https://wa.me/972533613100?text=secret');
     v.window.mvsAnalytics.contactOpened('email', 'form');
-    v.follow('tel:+972555071400');
-    assert.deepEqual(v.events().map(r => r[1]), ['page_view', 'contact_click', 'contact_click', 'contact_click']);
+    v.follow('tel:+972533613100');
+    v.follow('tel:+972555071400','click',0,true);
+    assert.deepEqual(v.events().map(r => r[1]), ['page_view', ...Array(4).fill('contact_click')]);
+    assert.deepEqual(v.events().slice(1).map(r => r[2].contact_method), ['whatsapp','email','phone','ai_phone']);
     for (const [, , fields] of v.events()) {
       assert.equal(fields.send_to, mayimId);
       assert.equal(fields.debug_mode, undefined);
@@ -92,10 +95,19 @@ test('Other sites and declined analytics do not load the tag', () => {
 
 test('Mayim counts only accepted service enquiries in its own property', () => {
   const v = visit('ac-cleaning/');
-  v.window.mvsAnalytics.enquiryAccepted('ac-cleaning');
+  const ref = 'MVS-ABCDEF012345';
+  const ads = [];
+  v.window.gtag = (...args) => ads.push(args);
+  v.window.mvsAnalytics.enquiryAccepted('ac-cleaning', ref);
   v.allow();
-  v.window.mvsAnalytics.enquiryAccepted('private-input');
+  v.window.mvsAnalytics.enquiryAccepted('private-input', ref);
+  v.window.mvsAnalytics.enquiryAccepted('solar-boilers', ref);
   v.window.mvsAnalytics.enquiryAccepted('ac-cleaning');
+  assert.equal(ads.length, 0);
+  v.window.mvsAnalytics.enquiryAccepted('ac-cleaning', ref);
+  assert.equal(ads.length, 1);
+  assert.equal(ads[0][1], 'conversion');
+  assert.equal(ads[0][2].transaction_id, ref);
   assert.deepEqual(v.events().map(r => r[1]), ['page_view', 'generate_lead']);
   assert.equal(v.events()[1][2].lead_product, 'ac-cleaning');
   assert.equal(v.events()[1][2].send_to, mayimId);

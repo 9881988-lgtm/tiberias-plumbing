@@ -10,13 +10,21 @@ const backend = read('home-services/consultant-mail/Code.gs');
 const id = 'abcdef01-2345-6789-abcd-1234567890ab';
 const request = {site:'mayim-consultant-v1', service:'solar-boilers', language:'ru', consent:true, id, email:'test@example.org'};
 
-test('Both services offer exactly the CRM phone, separately from the agency brief', () => {
+test('Main calls and WhatsApp go to the team; only clearly labelled AI calls use CRM', () => {
   for (const service of ['ac-cleaning','solar-boilers','home-services']) {
     const source = read(service+'/index.html');
-    const phones = [...source.matchAll(/(?:tel:|"telephone":\s*")([+\d-]+)/g)].map(m=>m[1].replace(/-/g, ''));
-    assert.ok(phones.length);
-    assert.deepEqual([...new Set(phones)], ['+972555071400']);
-    assert.doesNotMatch(source + read(service+'/script.js'), /wa\.me|972533613100|53-361-31/i);
+    const links = [...source.matchAll(/<a [^>]*href="(tel:|https:\/\/wa\.me\/)([+\d-]+)[^>]*>[\s\S]*?<\/a>/g)];
+    assert.ok(links.some(([a]) => a.includes('data-ai')));
+    assert.ok(links.some(([a]) => a.includes('wa.me/')));
+    assert.ok(links.some(([a]) => a.includes('tel:+972533613100')));
+    for (const [a,scheme,n] of links) {
+      if (a.includes('data-ai')) {
+        assert.equal(scheme+n, 'tel:+972555071400');
+        assert.match(a, /AI/);
+      } else assert.equal(n, scheme === 'tel:' ? '+972533613100' : '972533613100');
+    }
+    assert.doesNotMatch(source, /gtag\('event', 'conversion'/);
+    for (const [,n] of source.matchAll(/"telephone":\s*"([^"]+)"/g)) assert.equal(n.replace(/-/g,''),'+972533613100');
   }
   for (const loc of ['', 'ru/', 'en/', 'fr/']) {
     const agency = read(`digital-agency/${loc}index.html`);
@@ -56,14 +64,15 @@ test('Mail goes to a fixed inbox; invalid, duplicate and failed requests cannot 
 
 test('Consultation waits for the server receipt and accepts either one contact field', async () => {
   let values = {consent:'on',email:'test@example.org'}, response = {accepted:false}, handler;
-  const reports = [], payloads = [], fallback = {}, status = {dataset:{}}, button = {disabled:true};
+  const reports = [], payloads = [], status = {dataset:{}}, button = {disabled:true};
   const form = {
     hidden:true, dataset:{endpoint:'https://example.org/site',mayimForm:'ac-cleaning'},
+    closest: () => ({classList: {add() {}}}),
     elements:{phone:{focus(){}}}, addEventListener(_, f) {handler=f;}, reset() {},
     querySelector: s => s.includes('status') ? status : button,
   };
   const document = {
-    documentElement:{lang:'ru'}, querySelector: s => s.includes('fallback') ? fallback : form,
+    documentElement:{lang:'ru'}, querySelector: s => s.includes('data-mayim-form') ? form : null,
     querySelectorAll: () => [],
   };
   runInNewContext(frontend, {document, window:{mvsAnalytics:{enquiryAccepted: p=>reports.push(p)}},
@@ -72,9 +81,13 @@ test('Consultation waits for the server receipt and accepts either one contact f
     fetch: async (_, config) => {payloads.push(JSON.parse(config.body)); return {ok:true, json:async()=>response};},
   });
   assert.equal(form.hidden, false);
-  assert.equal(fallback.hidden, true);
   await handler({preventDefault(){}});
   assert.equal(status.dataset.state, 'failed');
+  assert.deepEqual(reports, []);
+  response = {accepted:true, ref:'MVS-999999999999'};
+  await handler({preventDefault(){}});
+  assert.equal(status.dataset.state, 'failed');
+  assert.equal(payloads[0].id,payloads[1].id);
   assert.deepEqual(reports, []);
   values = {consent:'on',phone:'050 234 5678'};
   response = {accepted:true, ref:'MVS-ABCDEF012345'};
@@ -82,6 +95,6 @@ test('Consultation waits for the server receipt and accepts either one contact f
   assert.equal(status.dataset.state, 'sent');
   assert.match(status.textContent, /MVS-ABCDEF012345/);
   assert.equal(payloads[0].email, 'test@example.org');
-  assert.equal(payloads[1].phone, '050 234 5678');
+  assert.equal(payloads.at(-1).phone, '050 234 5678');
   assert.deepEqual(reports, ['ac-cleaning']);
 });

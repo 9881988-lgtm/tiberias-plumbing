@@ -64,8 +64,9 @@ const translations = {
     openCallCenter: "פתחו פתרון ומצגת",
     contactKicker: "קשר",
     contactTitle: "אותו צוות, שתי ויטרינות: שירות מקומי ומוצרים דיגיטליים",
-    contactText: "לשירותי בית בטבריה התקשרו למספר +972-55-507-1400. לשיתופי פעולה, IT, אתרים ואפליקציות אפשר לכתוב גם במייל.",
-    onlineConsultation: "ייעוץ אונליין",
+    contactText: "לשירותי בית בטבריה התקשרו למספר +972-53-361-3100. לשיתופי פעולה, IT, אתרים ואפליקציות אפשר לכתוב גם במייל.",
+    aiPhone: "יועץ AI בטלפון",
+    onlineConsultation: "בקשה להצעת מחיר",
     mayimSite: "לאתר מים ושמש",
     phoneLabel: "טלפון שירותים",
     footerText: "ויטרינה רב-לשונית לשירותים, אפליקציות ושיווק"
@@ -135,8 +136,9 @@ const translations = {
     openCallCenter: "Open the solution and deck",
     contactKicker: "Contact",
     contactTitle: "One team, two showcases: local services and digital products",
-    contactText: "For home services in Tiberias, call +972-55-507-1400. For IT, websites, apps and partnerships, email us as well.",
-    onlineConsultation: "Online consultant",
+    contactText: "For home services in Tiberias, call +972-53-361-3100. For IT, websites, apps and partnerships, email us as well.",
+    aiPhone: "AI phone assistant",
+    onlineConsultation: "Request a quote",
     mayimSite: "Mayim VeShemesh website",
     phoneLabel: "Service phone",
     footerText: "A multilingual showcase for services, apps and marketing"
@@ -206,8 +208,9 @@ const translations = {
     openCallCenter: "Открыть решение и презентацию",
     contactKicker: "Контакты",
     contactTitle: "Одна команда, две витрины: местные услуги и цифровые продукты",
-    contactText: "По услугам для дома в Тверии звоните +972-55-507-1400. По IT, сайтам, приложениям и сотрудничеству можно также написать на почту.",
-    onlineConsultation: "Онлайн-консультант",
+    contactText: "По услугам для дома в Тверии звоните +972-53-361-3100. По IT, сайтам, приложениям и сотрудничеству можно также написать на почту.",
+    aiPhone: "AI-консультант",
+    onlineConsultation: "Получить расчёт",
     mayimSite: "Сайт Mayim VeShemesh",
     phoneLabel: "Телефон услуг",
     footerText: "Многоязычная витрина услуг, приложений и маркетинга"
@@ -236,10 +239,13 @@ const applyLanguage = (language, updateAddress = true) => {
   document.querySelectorAll("[data-local-service]").forEach(link => {
     link.href = link.dataset.localService + (selected === "he" ? "" : selected + "/");
   });
-  document.querySelectorAll('[data-mayim-lead]').forEach(link => {
-    const url = new URL(link.dataset.mayimLead, location.href);
+  document.querySelectorAll('[data-mayim-lead], [data-mayim-page]').forEach(link => {
+    const url = new URL(link.dataset.mayimLead || link.dataset.mayimPage, location.href);
+    for (const [key, value] of new URLSearchParams(location.search)) {
+      if (key.startsWith('utm_')) url.searchParams.set(key, value);
+    }
     if (selected !== 'he') url.searchParams.set('lang', selected);
-    url.hash = 'lead';
+    if (link.dataset.mayimLead) url.hash = 'lead';
     link.href = url.href;
   });
   document.documentElement.dir = meta.dir;

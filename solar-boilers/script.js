@@ -223,10 +223,10 @@ const applyLanguage = (language) => {
   document.documentElement.dir = isHebrew ? "rtl" : "ltr";
   document.title = dictionary.title;
   setMeta('meta[name="description"]', dictionary.description);
-  setMeta('meta[property="og:title"]', dictionary.title.replace(" | +972-55-507-1400", ""));
+  setMeta('meta[property="og:title"]', dictionary.title);
   setMeta('meta[property="og:description"]', dictionary.description);
   setMeta('meta[property="og:locale"]', { he: "he_IL", ru: "ru_RU", en: "en_US", fr: "fr_FR" }[language]);
-  setMeta('meta[name="twitter:title"]', dictionary.title.replace(" | +972-55-507-1400", ""));
+  setMeta('meta[name="twitter:title"]', dictionary.title);
   setMeta('meta[name="twitter:description"]', dictionary.description);
 
   document.querySelectorAll("[data-key]").forEach((element) => {
@@ -286,7 +286,7 @@ if (copyButton) {
         if (label) label.textContent = translations[currentLanguage].copyButton;
       }, 1800);
     } catch {
-      window.location.href = `tel:${number.replace(/\s/g, "")}`;
+      window.prompt(translations[currentLanguage].copyButton, number);
     }
   });
 }

@@ -1,11 +1,46 @@
 .mayim-form label { min-width: 0; }
-.mayim-form[hidden], [data-consultant-fallback][hidden] { display: none; }
+.mayim-form[hidden] { display: none; }
 .mayim-form .form-row > * { min-width: 0; }
 .mayim-form .mayim-consent { display: flex; align-items: start; gap: 0.6rem; }
 .mayim-form .mayim-consent input { flex: 0 0 auto; width: 1.125rem; min-height: 1.125rem; margin: 0.15rem 0 0; }
 .mayim-form [data-state='failed'], .mayim-form [data-state='missing'] { color: #a01d20; }
 .mayim-form [data-state='sent'] { color: #14603b; }
 .mayim-form .mayim-website { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html { scroll-padding-block: 84px 80px; }
+.button, .mobile-callbar a { text-align: center; flex-wrap: wrap; min-width: 0; }
+.button bdi, .phone-number { white-space: nowrap; }
+.button.mayim-ai { color: white; background: var(--teal-dark); }
+.button.mayim-ai:hover { background: var(--teal); }
+.button.mayim-quote { background: white; color: var(--teal-dark); border: 1px solid var(--line); }
+.button.mayim-quote:hover { background: var(--mint); }
+.mobile-callbar .button--whatsapp, .button.button--whatsapp { background: #087643; color: white; }
+.button.button--whatsapp:hover { background: #065932; }
+.button:focus-visible, .copy-button:focus-visible, .mobile-callbar a:focus-visible {
+  outline: 3px solid #1160b8; outline-offset: 2px;
+}
+.section--lead:not(.has-mail-form) { grid-template-columns: minmax(0, 1fr); }
+.section--lead:not(.has-mail-form) .lead-copy { max-width: 780px; margin-inline: auto; text-align: center; }
+.mayim-direct { display: grid; margin-block-start: 20px; gap: 12px; }
+.section--lead:not(.has-mail-form) .mayim-direct { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mobile-callbar {
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+.mobile-callbar a { line-height: 1.15; font-size: 0.94rem; }
+.hero__actions .button { padding-inline: 14px; }
+@media (max-width: 720px) {
+  .section--lead:not(.has-mail-form) .mayim-direct { grid-template-columns: minmax(0, 1fr); }
+  .edl-analytics-panel#mvs-analytics-choice { inset-block-end: calc(72px + env(safe-area-inset-bottom)); }
+  .edl-analytics-controls { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .hero .hero__content { padding-top: 36px; }
+  .hero .hero__actions { margin-top: 18px; gap: 9px; }
+  .hero .hero__actions .button { min-width: 0; padding-block: 10px; }
+}
+@media (max-width: 380px) {
+  .mobile-callbar a { font-size: 0.84rem; }
+  .section .contact-panel { min-width: 0; padding: 15px; }
+  .contact-panel__phone { font-size: 1.4rem; }
+}
 @media (max-width: 540px) {
   .mayim-form .form-row { grid-template-columns: minmax(0, 1fr); }
 }

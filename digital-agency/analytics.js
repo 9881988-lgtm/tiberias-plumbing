@@ -6,7 +6,9 @@
   if (location.origin !== site || !location.pathname.startsWith(root)) return;
   const subpath = location.pathname.slice(root.length).replace(/(^|\/)index\.html$/, '$1');
   const isAgency = location.pathname.startsWith(directory);
-  const isMayim = /^$|^(home-services|ac-cleaning|solar-boilers)\//.test(subpath);
+  const isMayim = /^$|^(home-services|ac-cleaning|solar-boilers|boilers)\//.test(subpath);
+  const service = subpath.startsWith('ac-cleaning/') ? 'ac-cleaning' :
+    /^(solar-boilers|boilers)\//.test(subpath) ? 'solar-boilers' : 'home-services';
   if (!isAgency && !isMayim) return;
   const measurementId = isAgency ? 'G-P6VFK6LL54' : 'G-NXNGMW4ZWN';
   const query = new URLSearchParams(location.search);
@@ -82,7 +84,7 @@
         page_referrer: referrer(),
       };
       // Pass only campaign slugs; the raw URL and referral path can contain personal data.
-      for (const [utm, field] of [['source','source'],['medium','medium'],['campaign','name']]) {
+      for (const [utm, field] of [['source','source'],['medium','medium'],['campaign','name'],['content','content']]) {
         const value = query.get('utm_' + utm);
         if (shortSlug(value)) config['campaign_' + field] = value;
       }
@@ -183,8 +185,10 @@
   }
 
   function contactOpened(method, placement) {
-    if (!['whatsapp', 'phone', 'email'].includes(method)) return;
-    send('contact_click', {contact_method: method, contact_placement: placement === 'form' ? 'form' : 'link'});
+    if (!['whatsapp', 'phone', 'ai_phone', 'email'].includes(method)) return;
+    const known = ['form','hero','header','sticky','contacts','footer'];
+    send('contact_click', {contact_method: method, lead_product: service,
+      contact_placement: known.includes(placement) ? placement : 'link'});
   }
 
   function trackLink(event) {
@@ -193,9 +197,12 @@
     if (!anchor || (event.type === 'auxclick' && event.button !== 1)) return;
     const url = new URL(anchor.href);
     if (isMayim) {
-      if (url.protocol === 'tel:') contactOpened('phone');
-      else if (url.protocol === 'mailto:') contactOpened('email');
-      else if (url.origin === 'https://wa.me' || url.origin === 'https://api.whatsapp.com') contactOpened('whatsapp');
+      const placement = anchor.closest?.('.mobile-callbar, .mobile-cta') ? 'sticky' :
+        anchor.closest?.('.hero') ? 'hero' : anchor.closest?.('header') ? 'header' :
+        anchor.closest?.('#lead') ? 'form' : anchor.closest?.('footer') ? 'footer' : 'contacts';
+      if (url.protocol === 'tel:') contactOpened(anchor.hasAttribute?.('data-ai') ? 'ai_phone' : 'phone', placement);
+      else if (url.protocol === 'mailto:') contactOpened('email', placement);
+      else if (url.origin === 'https://wa.me' || url.origin === 'https://api.whatsapp.com') contactOpened('whatsapp', placement);
     }
     const allowedPdf = isAgency ? url.pathname.startsWith(directory) :
       /^(home-services|ac-cleaning|solar-boilers|assets)\//.test(url.pathname.slice(root.length));
@@ -212,10 +219,13 @@
 
   if (isMayim) window.mvsAnalytics = {
     contactOpened,
-    enquiryAccepted(product) {
-      if (['ac-cleaning', 'solar-boilers'].includes(product)) {
-        send('generate_lead', {lead_product: product, lead_intent: 'enquiry'});
-      }
+    enquiryAccepted(product, receipt) {
+      if (choice !== 'allow' || service !== product || !['ac-cleaning', 'solar-boilers'].includes(product)
+          || !/^MVS-[0-9A-F]{12}$/.test(receipt)) return;
+      send('generate_lead', {lead_product: product, lead_intent: 'enquiry'});
+      if (!debug) window.gtag?.('event', 'conversion', {
+        send_to: 'AW-18222920780/y3s9CPfTsb0cEMzorvFD', transaction_id: receipt,
+      });
     },
   };
   if (isAgency) window.edlAnalytics = {
