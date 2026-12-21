@@ -140,12 +140,6 @@ document.querySelectorAll("[data-lang]").forEach((button) => {
   button.addEventListener("click", () => applyLanguage(button.dataset.lang));
 });
 
-document.querySelector("[data-whatsapp]")?.addEventListener("click", () => {
-  if (typeof window.gtag === "function") {
-    window.gtag("event", "generate_lead", { service: "ai_contact_center" });
-  }
-});
-
 const params = new URLSearchParams(window.location.search);
 let initialLanguage = params.get("lang");
 if (!supportedLanguages.includes(initialLanguage)) {

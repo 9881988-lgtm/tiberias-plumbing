@@ -4,13 +4,15 @@
   const root = '/tiberias-plumbing/';
   const directory = root + 'digital-agency/';
   if (location.origin !== site || !location.pathname.startsWith(root)) return;
-  const subpath = location.pathname.slice(root.length).replace(/(^|\/)index\.html$/, '$1');
+  const subpath = location.pathname.replace(/\/index\.html$/, '/').slice(root.length);
   const isAgency = location.pathname.startsWith(directory);
   const isMayim = /^$|^(home-services|ac-cleaning|solar-boilers|boilers)\//.test(subpath);
   const service = subpath.startsWith('ac-cleaning/') ? 'ac-cleaning' :
     /^(solar-boilers|boilers)\//.test(subpath) ? 'solar-boilers' : 'home-services';
   if (!isAgency && !isMayim) return;
   const measurementId = isAgency ? 'G-P6VFK6LL54' : 'G-NXNGMW4ZWN';
+  if (!/^G-[A-Z0-9]+$/.test(measurementId)) return;
+  if (isAgency ? window.edlAnalytics : window.mvsAnalytics) return;
   const query = new URLSearchParams(location.search);
   const debug = query.get('ga4_debug') === '1' && query.get('utm_source') === 'analytics_qa';
 
@@ -47,6 +49,7 @@
   try { choice = localStorage.getItem(key); } catch {}
   let configured = false;
   let sentView = false;
+  const counted = new Set();
   let panel;
   let settings;
   const locationWithoutQuery = site + location.pathname;
@@ -60,6 +63,13 @@
       send_to: measurementId, page_location: locationWithoutQuery, page_referrer: referrer(),
     });
     if (debug) console.info('[GA4 QA]', measurementId, name);
+  }
+  // The API may confirm the same request again on retry. Keep the receipt local to this page.
+  function firstConfirmation(reference, format) {
+    if (!configured || choice !== 'allow' || typeof reference !== 'string' ||
+        !format.test(reference) || counted.has(reference)) return false;
+    counted.add(reference);
+    return true;
   }
   function referrer() {
     try {
@@ -196,6 +206,9 @@
     const anchor = (target.closest ? target : target.parentElement)?.closest('a[href]');
     if (!anchor || (event.type === 'auxclick' && event.button !== 1)) return;
     const url = new URL(anchor.href);
+    if (isAgency && anchor.hasAttribute?.('data-whatsapp') && url.origin === 'https://wa.me') {
+      send('contact_click', {contact_method:'whatsapp', lead_product:'ai-call-center'});
+    }
     if (isMayim) {
       const placement = anchor.closest?.('.mobile-callbar, .mobile-cta') ? 'sticky' :
         anchor.closest?.('.hero') ? 'hero' : anchor.closest?.('header') ? 'header' :
@@ -220,8 +233,8 @@
   if (isMayim) window.mvsAnalytics = {
     contactOpened,
     enquiryAccepted(product, receipt) {
-      if (choice !== 'allow' || service !== product || !['ac-cleaning', 'solar-boilers'].includes(product)
-          || !/^MVS-[0-9A-F]{12}$/.test(receipt)) return;
+      if (service !== product || !['ac-cleaning', 'solar-boilers'].includes(product)
+          || !firstConfirmation(receipt, /^MVS-[0-9A-F]{12}$/)) return;
       send('generate_lead', {lead_product: product, lead_intent: 'enquiry'});
       if (!debug) window.gtag?.('event', 'conversion', {
         send_to: 'AW-18222920780/y3s9CPfTsb0cEMzorvFD', transaction_id: receipt,
@@ -229,7 +242,8 @@
     },
   };
   if (isAgency) window.edlAnalytics = {
-    enquiryAccepted(product, intent) {
+    enquiryAccepted(product, intent, reference) {
+      if (!firstConfirmation(reference, /^WEB-[0-9A-F]{8}$/)) return;
       send('generate_lead', {
         lead_product: shortSlug(product) ? product : 'unspecified',
         lead_intent: ['enquiry', 'order', 'question'].includes(intent) ? intent : 'enquiry',

@@ -68,6 +68,6 @@ ${Object.keys(langs).map(l=>`<link rel="alternate" hreflang="${langTag(l)}" href
 <h1>${e(t.title)}</h1><p class="poster-price">${e(t.price)}</p><p>${e(minimum[lang])}</p><p class="poster-lead">${e(t.lead)}</p><a class="btn" href="#brief">${e(t.action)}</a>
 </div></div></section>
 <section class="product-section"><div class="product-wrap"><h2>${e(t.process)}</h2><ol class="poster-steps">${t.steps.map(([title,detail])=>`<li><h3>${e(title)}</h3><p>${e(detail)}</p></li>`).join('')}</ol></div></section>
-${orderForm(lang,t.send,e)}</main><footer class="product-footer"><div class="product-wrap"><strong>${brand}</strong><a href="${home}#services">${e(t.back)}</a></div></footer><script defer src="${base+posterSlug}/order.js"></script></body></html>\n`);
+${orderForm(lang,t.send,e)}</main><footer class="product-footer"><div class="product-wrap"><strong>${brand}</strong><a href="${home}#services">${e(t.back)}</a></div></footer><script defer src="${base+posterSlug}/order.js?v=7"></script></body></html>\n`);
   }
 }

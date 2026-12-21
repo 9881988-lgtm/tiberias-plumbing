@@ -28,7 +28,7 @@
     const url=new URL('https://wa.me/972533613100');url.searchParams.set('text',message);location.assign(url.href);
   });
   form.addEventListener('submit',async e=>{
-    e.preventDefault();if(submit.disabled)return;
+    e.preventDefault();if(form.hidden||submit.disabled)return;
     const b=brief();
     if(!b.email&&!b.phone){err.textContent=t.contact;fields.email.focus();return;}
     const key=JSON.stringify(b);
@@ -39,7 +39,7 @@
         headers:{'Content-Type':'application/json'},body:JSON.stringify({...b,requestId}),signal:AbortSignal.timeout(15000)});
       const o=await r.json();if(!r.ok||o.accepted!==true||!/^WEB-[0-9A-F]{8}$/.test(o.reference))throw Error();
       form.reset();form.hidden=true;result.textContent=t.success+' '+o.reference;result.focus();
-      try{window.edlAnalytics?.enquiryAccepted(b.product,b.intent);}catch{}
+      try{window.edlAnalytics?.enquiryAccepted(b.product,b.intent,o.reference);}catch{}
     }catch{err.textContent=t.fail;}
     finally{submit.disabled=wa.disabled=false;}
   });

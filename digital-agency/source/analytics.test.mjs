@@ -6,10 +6,10 @@ import { runInNewContext } from 'node:vm';
 const root = new URL('../', import.meta.url);
 const origin = 'https://9881988-lgtm.github.io';
 const prefix = '/tiberias-plumbing/digital-agency/';
-const id = 'G-TEST1234';
+const id = 'G-P6VFK6LL54';
 const runtime = readFileSync(new URL('analytics.js', root), 'utf8');
 
-function fixture(choice = null, pathname = prefix + 'request/ru/', source = runtime.replace(/const measurementId = '[^']*';/, `const measurementId = '${id}';`)) {
+function fixture(choice = null, pathname = prefix + 'request/ru/', source = runtime) {
   const events = {};
   const mock = () => ({
     children: [], append(...nodes) { this.children.push(...nodes); },
@@ -33,7 +33,7 @@ function fixture(choice = null, pathname = prefix + 'request/ru/', source = runt
       const panel = document.body.children[1];
       panel.children[2].children[value === 'allow' ? 1 : 0].onclick();
     },
-    click(url) { events.click({target: {closest: () => ({href: url})}}); },
+    click(url, attrs=[]) { events.click({target: {closest: () => ({href: url, hasAttribute: k=>attrs.includes(k)})}}); },
   };
 }
 
@@ -42,11 +42,12 @@ test('GA4 stays off until permission, and with no ID or outside the agency', () 
   assert.deepEqual(declined.clicks(), []);
   declined.choose('decline');
   declined.click(origin + prefix + 'dental-secretary/dental-secretary-ru.pdf');
-  declined.window.edlAnalytics.enquiryAccepted('galany-crm','order');
+  declined.window.edlAnalytics.enquiryAccepted('galany-crm','order','WEB-1234ABCD');
   assert.equal(declined.currentChoice(), 'decline');
   assert.deepEqual(declined.clicks(), []);
   assert.deepEqual(fixture('allow','/unrelated/').clicks(), []);
-  assert.deepEqual(fixture('allow',prefix,runtime.replace(/const measurementId = '[^']*';/, "const measurementId = '';")).clicks(), []);
+  assert.deepEqual(fixture('allow',prefix,runtime.replace(id, '')).clicks(), []);
+  assert.deepEqual(fixture('allow',prefix,runtime.replace(id, 'invalid')).clicks(), []);
 });
 
 test('page, PDF and accepted-lead events exclude form or arbitrary URL data', () => {
@@ -57,6 +58,10 @@ test('page, PDF and accepted-lead events exclude form or arbitrary URL data', ()
   f.click('https://other.example/private.pdf');
   f.click(origin + prefix + 'galany-crm/');
   f.window.edlAnalytics.enquiryAccepted('galany-crm','order');
+  f.window.edlAnalytics.enquiryAccepted('galany-crm','order','unconfirmed');
+  assert.equal(f.clicks().filter(x=>x[1]==='generate_lead').length,0);
+  f.window.edlAnalytics.enquiryAccepted('galany-crm','order','WEB-1234ABCD');
+  f.window.edlAnalytics.enquiryAccepted('galany-crm','order','WEB-1234ABCD');
   const commands = f.clicks();
   assert.deepEqual(commands.filter(x => x[0] === 'event').map(x => x[1]), ['page_view','file_download','generate_lead']);
   const config = commands.find(x => x[0] === 'config')[2];
@@ -70,11 +75,22 @@ test('page, PDF and accepted-lead events exclude form or arbitrary URL data', ()
   assert.equal(config.page_referrer, 'https://social.example/');
   assert.equal(config.page_location, origin + prefix + 'request/ru/');
   assert.match(JSON.stringify(commands), /dental-secretary-ru\.pdf/);
-  assert.doesNotMatch(JSON.stringify(commands), /@example|private/);
+  assert.doesNotMatch(JSON.stringify(commands), /@example|private|WEB-1234ABCD/);
+  assert.ok(commands.filter(x=>x[0]==='event').every(x=>x[2].send_to===id));
   f.choose('decline');
-  f.window.edlAnalytics.enquiryAccepted('galany-crm','enquiry');
+  f.window.edlAnalytics.enquiryAccepted('galany-crm','enquiry','WEB-87654321');
   assert.equal(f.window['ga-disable-' + id], true);
   assert.equal(f.clicks().length, commands.length);
+});
+
+test('opening WhatsApp is only a contact click, never a confirmed lead',()=>{
+  const f=fixture('allow',prefix+'ai-call-center/');
+  f.click('https://wa.me/972533613100?text=private',['data-whatsapp']);
+  const events=f.clicks().filter(x=>x[0]==='event');
+  assert.deepEqual(events.map(x=>x[1]),['page_view','contact_click']);
+  assert.equal(events[1][2].contact_method,'whatsapp');
+  assert.doesNotMatch(JSON.stringify(events),/private|972533613100/);
+  assert.doesNotMatch(readFileSync(new URL('ai-call-center/script.js',root),'utf8'), /generate_lead/);
 });
 
 test('all published agency pages load the same deferred analytics script', () => {
@@ -88,5 +104,6 @@ test('all published agency pages load the same deferred analytics script', () =>
     const tags = [...readFileSync(page,'utf8').matchAll(/<script defer data-edl-analytics src="([^"]+)"/g)];
     assert.equal(tags.length, 1, page.href);
     assert.equal(new URL(tags[0][1], page).pathname,new URL('analytics.js',root).pathname);
+    assert.equal(new URL(tags[0][1], page).search,'?v=7', page.href);
   }
 });

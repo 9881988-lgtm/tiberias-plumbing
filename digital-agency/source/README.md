@@ -123,6 +123,9 @@ The four Cyprus pages and four downloadable proposals are separate from the orig
 
 ## Google Analytics 4
 
+- The shared script selects G-P6VFK6LL54 for Digital Lab and G-NXNGMW4ZWN for Mayim. Consent, cookies and events are separate. The request and poster forms pass the confirmed WEB reference to the local analytics adapter for per-page deduplication. Do not put this reference in GA4. The AI call centre WhatsApp button is a contact click, not an accepted enquiry.
+- Run `node --test digital-agency/source/*.test.mjs scripts/test-site-analytics.mjs scripts/test-mayim-consultant.mjs` from the repository root. Cross-site checks require a full checkout or the following additional sparse directories: `ac-cleaning solar-boilers home-services scripts receiptil structo-robotics nocloud-ai offline-budget portfolio-apps neravia-ai-v2 tavora-ai-translator teymia-habit`. Keep the agency form and analytics script versions in sync when changing the confirmation contract.
+
 - `analytics.js` runs only on the public agency directory, with a verified web measurement ID and after analytics opt-in. Visitors can withdraw consent from the footer. The separate existing Ads tag remains unchanged.
 - In the GA4 web stream, turn Enhanced Measurement off to avoid duplicate page and file events and automatic form interactions. Leave Google Signals, advertising personalization, user-provided data collection, and optional sharing off. The Analytics destination does not receive Ads draft events.
 - The integration measures `page_view` once per page, `file_download` for a click on an in-scope PDF link, and `generate_lead` only after the enquiry API reports a confirmed enquiry. Mark `generate_lead` as a key event in the GA4 property; do not use `form_submit` for this. Invalid attempts and email or WhatsApp drafts are not leads. Direct requests to PDF URLs do not run the page tag.

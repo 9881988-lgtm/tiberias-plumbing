@@ -44,10 +44,10 @@ function visit(path, choices = {}) {
 test('Agency opt-in: one page view, hosted PDF, and only an accepted-enquiry signal', () => {
   const v = visit('digital-agency/request/en/?ga4_debug=1&utm_source=analytics_qa&phone=secret');
   assert.equal(v.events().length, 0);
-  v.window.edlAnalytics.enquiryAccepted('galany-crm', 'enquiry');
+  v.window.edlAnalytics.enquiryAccepted('galany-crm', 'enquiry', 'WEB-1234ABCD');
   v.allow();
   v.follow('digital-agency/hotel-consulting/hotel-consulting-en.pdf?name=secret', 'auxclick', 1);
-  v.window.edlAnalytics.enquiryAccepted('galany-crm', 'enquiry');
+  v.window.edlAnalytics.enquiryAccepted('galany-crm', 'enquiry', 'WEB-1234ABCD');
   assert.deepEqual(v.events().map(r => r[1]), ['page_view', 'file_download', 'generate_lead']);
   for (const [, , fields] of v.events()) {
     assert.equal(fields.send_to, agencyId);
@@ -104,6 +104,7 @@ test('Mayim counts only accepted service enquiries in its own property', () => {
   v.window.mvsAnalytics.enquiryAccepted('solar-boilers', ref);
   v.window.mvsAnalytics.enquiryAccepted('ac-cleaning');
   assert.equal(ads.length, 0);
+  v.window.mvsAnalytics.enquiryAccepted('ac-cleaning', ref);
   v.window.mvsAnalytics.enquiryAccepted('ac-cleaning', ref);
   assert.equal(ads.length, 1);
   assert.equal(ads[0][1], 'conversion');

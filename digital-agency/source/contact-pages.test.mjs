@@ -62,5 +62,5 @@ test('a product enquiry reaches the CRM only on explicit submission with a callb
   assert.equal(fields.enquiry.hidden,true);assert.equal(fields['enquiry-title'].hidden,true);
   assert.equal(fields['enquiry-receipt'].hidden,false);assert.equal(fields['enquiry-receipt'].focused,true);
   await submit(event);assert.equal(sent.length,2);
-  assert.deepEqual(measured,[['galany-crm','order']]);
+  assert.deepEqual(measured,[['galany-crm','order','WEB-4DD6C5A3']]);
 });
