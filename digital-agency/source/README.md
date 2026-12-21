@@ -14,6 +14,14 @@ For service-design and translation releases run `SITE_SCOPE=service-design node 
 - Old `?lang=` links resolve to the corresponding static page while preserving other query parameters and the fragment.
 - Changes to language URLs also require updating the root sitemap.
 
+## Homepage and Galany Hotel interactive presentation
+
+From the repository root, run `SITE_SCOPE=showcase node digital-agency/source/build.mjs` with Lucide available to Node. This builds the four homepages and the hotel presentation, adds its service entry points and updates the agency sitemap without rebuilding approved service offers. Keep the root sitemap in sync. Run `node --test digital-agency/source/{hotel-story,studio}.test.mjs` after changes.
+
+The public film https://youtu.be/4gpCUpiyufE is split at the 24 fps frame boundaries in `hotel-story.mjs`. Keep the seven numbered MP4 files, posters and original Hebrew captions in `../hotel-crm/media/`. The build writes the localized cue summaries in RU, EN and FR; it does not encode video. Chapter links use `#chapter-1` through `#chapter-7`.
+
+If the sculpture changes, run `esbuild source/lab-scene.js --bundle --minify --format=esm --legal-comments=eof --outfile=assets/lab-scene.js` from `digital-agency/` with Three.js 0.180.0 installed. Keep its license and a static WebP fallback in `assets/`.
+
 ## Galany CRM software pages (5 November 2026)
 
 `software-content.mjs` is the HE/RU/EN copy source. `software.mjs` renders 12 static pages under `software/`, `galany-crm/`, `ai-sales-agent/` and `call-center-software/`. The normal `build.mjs` command also rebuilds them and the local sitemap. These are distinct product intents, not automatically generated keyword/location pages. Canonicals and reciprocal hreflang links use real static URLs.

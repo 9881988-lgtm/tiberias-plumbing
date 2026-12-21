@@ -1,3 +1,5 @@
+import { story } from './hotel-story.mjs';
+import { buildFilm, highlights } from './hotel-pages.mjs';
 import { mkdir, writeFile, copyFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
@@ -55,13 +57,7 @@ function render(lang, t) {
   const preview = (name, widths, sizes) => `src="${rel}assets/${name}-${widths[0]}.webp" srcset="${widths.map(w => rel+'assets/'+name+'-'+w+'.webp '+w+'w').join(', ')}" sizes="${sizes}"`;
   const offlineDownloadTitle = {he:'הורדת Edelstein CRM Israel',ru:'Скачать Edelstein CRM Israel',en:'Download Edelstein CRM Israel',fr:'Télécharger Edelstein CRM Israel'}[lang];
   const s = studio[lang];
-  const solar = {
-    he:['דודי שמש של כרומגן ואידיאל','מים ושמש מתקינה דודי שמש החל מ־4,500 ₪, מחדרה ועד טבריה והגליל. המחיר הסופי תלוי בנפח הדוד, במצב הקולטים והצנרת ובגישה לגג.','לפרטי ההתקנה'],
-    ru:['Солнечные бойлеры Chromagen и Ideal','Маим ве-Шемеш устанавливает солнечные бойлеры от 4 500 ₪. Работаем от Хадеры до Тверии и Галилеи. Итоговая цена зависит от объёма бака, состояния коллекторов и труб и доступа на крышу.','Посмотреть условия установки'],
-    en:['Chromagen and Ideal solar water heaters','Mayim VeShemesh installs solar water heaters from ₪4,500, from Hadera to Tiberias and the Galilee. The final quote depends on tank capacity, collectors, pipes and roof access.','View installation details'],
-    fr:['Chauffe-eau solaires Chromagen et Ideal','Mayim VeShemesh installe des chauffe-eau solaires à partir de 4 500 ₪, de Hadera à Tibériade et en Galilée. Le devis dépend du ballon, des capteurs, des tuyaux et de l’accès au toit.','Voir les conditions d’installation']
-  }[lang];
-  const solarURL = parent+'solar-boilers/'+(lang==='he'?'':'?lang='+lang);
+  const film = story[lang];
   const inquiry = slug => {
     const product=encodeURIComponent(slug);
     const [ask,call,order]=siteSales[lang];
@@ -73,7 +69,7 @@ function render(lang, t) {
   const schoolLink = `<div class="route-offer"><a class="studio-route" href="${rel}pearl-valley/${pathFor(lang)}">${icon('BookOpen')}<span><bdi>${e(schoolName)}</bdi><small>${e(school[lang].kind)}</small></span>${arrow()}</a></div>`;
   const postersLink = `<div class="route-offer"><a class="studio-route" href="${rel}${posterSlug}/${pathFor(lang)}">${icon('Printer')}<span>${e(posters[lang].title)}<small>${e(posters[lang].price)}</small></span>${arrow()}</a></div>`;
   const directory = workflowLink + urls.map((url,i)=>url ? `<div class="route-offer"><a class="studio-route"${i===0?' id="software"':i===5?' id="hotel-consulting"':i===7?' id="innovation"':''} href="${rel+url}">${icon(symbols[i])}<span>${e(i===7?innovation[lang].title:s.links[i])}${i===7?`<small>${e(s.applicationAction)}</small>`:''}</span>${arrow()}</a>${inquiry(url.split('/')[0])}</div>` : '').join('');
-  const nav = t.nav.map((item,i)=>`<a href="${i===3?rel+'contacts/'+pathFor(lang):'#'+navIDs[i]}">${e(item)}</a>`).join('') + `<a href="${rel + softwarePath('crm',productLang)}">Galany CRM</a>` + (['ru','he'].includes(lang) ? `<a href="#secretary-catalog">${lang==='he'?'קטלוג':'Каталог'}</a>` : '');
+  const nav = t.nav.map((item,i)=>`<a href="${i===3?rel+'contacts/'+pathFor(lang):'#'+navIDs[i]}">${e(item)}</a>`).join('') + `<a href="${rel + softwarePath('crm',productLang)}">Galany CRM</a>` + `<a href="${rel}hotel-crm/${pathFor(lang)}">${e(film.demo)}</a>` + (['ru','he'].includes(lang) ? `<a href="#secretary-catalog">${lang==='he'?'קטלוג':'Каталог'}</a>` : '');
   const tags = p => `<div class="project-tags">${p.tags.map(tag=>`<span>${e(tag)}</span>`).join('')}</div>`;
   const projectIntro = p => `<div class="project-topline"><span>${e(p.label.replace(/^\d+\s*\/\s*/, ''))}</span><span class="project-status">${e(p.status)}</span></div><h3 class="preline">${e(p.title)}</h3><p>${e(p.text)}</p>${tags(p)}<p class="project-note">${e(p.note)}</p>`;
   return `<!doctype html>
@@ -91,12 +87,14 @@ function render(lang, t) {
   <meta property="og:locale" content="${({he:'he_IL',en:'en_US',ru:'ru_RU',fr:'fr_FR'})[lang]}">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(t.title)}"><meta name="twitter:description" content="${e(t.description)}"><meta name="twitter:image" content="${rootURL}assets/hero.webp">
   <link rel="icon" href="${rel}assets/edelstein-lab-digital-mark.svg" type="image/svg+xml">
-  <link rel="preload" href="${rel}assets/hero.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="${rel}assets/sculpture.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="${rel}styles.css?v=${pageVersion}">
   <link rel="stylesheet" href="${rel}software.css?v=${pageVersion}">
   <link rel="stylesheet" href="${rel}secretary-offers.css?v=${pageVersion}">
   ${crmPlans[lang] ? `<link rel="stylesheet" href="${rel}crm-plans.css?v=20261102-crm">` : ''}
   <link rel="stylesheet" href="${rel}studio.css?v=20261121-readable">
+  <link rel="stylesheet" href="${rel}lab.css?v=1">
+  <script type="module" src="${rel}lab.js?v=1"></script>
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18222920780"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18222920780');</script>
@@ -111,17 +109,18 @@ function render(lang, t) {
 </div></header>
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <img class="hero-art" src="${rel}assets/hero.webp" width="1881" height="836" alt="" fetchpriority="high">
-    <div class="wrap hero-inner"><p class="eyebrow"><span class="studio-key" aria-hidden="true"></span>${e(s.location)}</p><h1 id="hero-title"><span>Eydelstein</span> <span class="digital">Digital Lab.</span></h1><p class="hero-lead">${e(s.lead)}</p><div class="hero-actions"><a class="btn" href="#contact">${e(t.heroCta)}${arrow()}</a><a class="text-link" href="#work">${e(t.heroWork)}${icon('ArrowDown')}</a></div></div>
+    <div class="lab-object" aria-hidden="true"><img src="${rel}assets/sculpture.webp" width="1000" height="1000" alt="" fetchpriority="high"><canvas></canvas></div>
+    <button hidden type="button" data-motion data-pause="${e(film.labels[14])}" data-play="${e(film.labels[15])}">${icon('Pause')}${icon('Play')}</button>
+    <div class="wrap hero-inner"><p class="eyebrow"><span class="studio-key" aria-hidden="true"></span>${e(s.location)}</p><h1 id="hero-title"><span>Eydelstein</span> <span class="digital">Digital Lab.</span></h1><p class="hero-lead">${e(s.lead)}</p><div class="hero-actions"><a class="btn" href="#contact">${e(t.heroCta)}${arrow()}</a><a class="film-start" href="${rel}hotel-crm/${pathFor(lang)}">${icon('Play')}<span>${e(film.demo)}</span><small dir="ltr">04:40</small></a></div></div>
   </section>
   <div class="capability-strip"><div class="wrap strip-inner">${t.heroNote.split(' / ').map(item=>`<span>${e(item)}</span>`).join(icon('Asterisk'))}</div></div>
+  ${highlights(lang,rel,icon,e)}
   <section class="section work" id="work"><div class="wrap"><div class="section-head"><div><p class="eyebrow">${e(t.workLabel)}</p><h2 class="preline">${e(s.work)}</h2></div></div>
     <div class="project-grid">
       <article class="project project-wide"><a class="project-media" href="${rel + softwarePath('crm',productLang)}" aria-label="${e(t.projects[2].action)}"><img ${preview('crm-preview', [480,800,1280], '(max-width: 760px) 94vw, 760px')} width="1280" height="720" alt="Galany CRM · test interface" loading="lazy"></a><div class="project-info">${projectIntro(t.projects[2])}<a class="text-link" href="${rel + softwarePath('crm',productLang)}">${e(t.projects[2].action)}${arrow()}</a> <a class="text-link" href="${rel+softwarePath('crm',productLang)}#desktop-downloads">${e(offlineDownloadTitle)}</a>${inquiry('galany-crm')}</div></article>
       <article class="project project-receipt"><a class="project-media" href="${parent}receiptil/" aria-label="${e(t.projects[0].action)}"><div class="receipt-device"><img ${preview('receipt-preview', [320,480], '190px')} alt="ReceiptIL" width="1242" height="2688" loading="lazy"></div><span class="arrow media-arrow">${arrow()}</span></a><div class="project-info">${projectIntro(t.projects[0])}${inquiry('receiptil')}</div></article>
-      <article class="project project-service"><a class="project-media" href="${parent}ac-cleaning/" aria-label="${e(t.projects[1].action)}"><img ${preview('ac-preview', [480,800,1200], '(max-width: 760px) 92vw, 520px')} alt="${e(t.projects[1].title)}" width="1672" height="941" loading="lazy"><span class="arrow media-arrow">${arrow()}</span></a><div class="project-info">${projectIntro(t.projects[1])}${inquiry('ac-cleaning')}</div></article>
-      <article class="project project-solar" id="solar-installation"><a class="project-media" href="${solarURL}" aria-label="${e(solar[2])}"><img src="${parent}assets/solar-boiler-tiberias-hero.jpg" alt="${e(solar[0])}" width="1672" height="941" loading="lazy"><span class="arrow media-arrow">${arrow()}</span></a><div class="project-info"><div class="project-topline"><span>Mayim VeShemesh</span><span class="project-status">${e(t.projects[1].status)}</span></div><h3>${e(solar[0])}</h3><p>${e(solar[1])}</p><a class="text-link" href="${solarURL}">${e(solar[2])}${arrow()}</a></div></article>
     </div>
+    <p id="solar-installation"><a class="text-link" href="${parent}home-services/${lang==='he'?'':'?lang='+lang}">${e(film.projects[9])}</a></p>
     <details class="studio-fold studio-platform"><summary>${e(s.next)}${icon("Plus")}</summary>
     <p class="platform-status">${e(t.workIntro)}</p>
     <div class="platform-preview" id="next-releases" aria-labelledby="platform-title">
@@ -147,7 +146,8 @@ function render(lang, t) {
 }
 await mkdir(target, {recursive:true});
 const callCenterPath = join(target, 'ai-call-center', 'index.html');
-const homeOnly = process.env.SITE_SCOPE === 'home';
+const showcase = process.env.SITE_SCOPE === 'showcase';
+const homeOnly = showcase || process.env.SITE_SCOPE === 'home';
 const designOnly = process.env.SITE_SCOPE === 'service-design';
 if (!homeOnly && !designOnly) try {
   const callCenter = await readFile(callCenterPath, 'utf8');
@@ -165,6 +165,7 @@ for (const [lang,t] of Object.entries(content)) {
   await mkdir(dir,{recursive:true});
   await writeFile(join(dir,'index.html'),render(lang,t).replace(/[ \t]+$/gm,''));
 }
+if(!showcase) {
 await buildContactPages(target,rootURL,icon,e);
 await buildWorkflows(target,rootURL,e);
 await buildSchool(target,rootURL,e);
@@ -205,5 +206,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www
 if (!designOnly) await writeFile(join(target,'sitemap.xml'),sitemap);
 execFileSync('python3',[join(here,'service-layout.py'),target]);
 }
+}
+await buildFilm(target,rootURL,icon,e);
 execFileSync('python3',[join(here,'analytics-layout.py'),target]);
 console.log(`Built ${Object.keys(content).length} localised Eydelstein Digital Lab pages in ${target}`);

@@ -12,7 +12,8 @@ def attach(directory):
         route = '../' * len(page.relative_to(directory).parent.parts)
         script = f'<script defer data-edl-analytics src="{route}analytics.js?v=2"></script>'
         if 'data-edl-analytics' in raw:
-            updated = re.sub(r'<script defer data-edl-analytics src="[^"]+"></script>', script, raw, count=1)
+            # Keep newer cache versions on pages managed outside this build.
+            updated = re.sub(r'<script defer data-edl-analytics src="[^"]+analytics\.js(?:\?v=[12])?"></script>', script, raw, count=1)
         else:
             updated = raw.replace('</head>', script + '\n</head>', 1)
         if updated != raw:
