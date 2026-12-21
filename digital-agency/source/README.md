@@ -22,6 +22,12 @@ The public film https://youtu.be/4gpCUpiyufE is split at the 24 fps frame bounda
 
 If the sculpture changes, run `esbuild source/lab-scene.js --bundle --minify --format=esm --legal-comments=eof --outfile=assets/lab-scene.js` from `digital-agency/` with Three.js 0.180.0 installed. Keep its license and a static WebP fallback in `assets/`.
 
+## Service galleries
+
+From `digital-agency/`, use `node source/editions.mjs galany-crm` for the CRM only, or `node source/editions.mjs` for all internal pages. The normal site build runs this automatically. Only the marked ED fragments are regenerated; commercial and legal copy is maintained in the existing page sources. The Cyprus edition keeps Greek; the call centre changes language at runtime. Contacts and forms share typography but have no gallery.
+
+Edit `source/edition-copy.mjs` for caption sets and model order. The runtime uses `inside.js` and `inside.css`. Build the Three.js r180 module using `esbuild source/service-art.js --bundle --minify --format=esm --legal-comments=eof --outfile=assets/service-art.js`. Each model must have a matching transparent square `assets/editions/<name>.webp` rendered at the initial camera position for browsers with no WebGL or with data saver enabled. Run `node --test source/editions.test.mjs`.
+
 ## Galany CRM software pages (5 November 2026)
 
 `software-content.mjs` is the HE/RU/EN copy source. `software.mjs` renders 12 static pages under `software/`, `galany-crm/`, `ai-sales-agent/` and `call-center-software/`. The normal `build.mjs` command also rebuilds them and the local sitemap. These are distinct product intents, not automatically generated keyword/location pages. Canonicals and reciprocal hreflang links use real static URLs.

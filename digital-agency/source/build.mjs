@@ -1,5 +1,6 @@
 import { story } from './hotel-story.mjs';
 import { buildFilm, highlights } from './hotel-pages.mjs';
+import { buildEditions } from './editions.mjs';
 import { mkdir, writeFile, copyFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
@@ -208,5 +209,6 @@ execFileSync('python3',[join(here,'service-layout.py'),target]);
 }
 }
 await buildFilm(target,rootURL,icon,e);
+await buildEditions(target);
 execFileSync('python3',[join(here,'analytics-layout.py'),target]);
 console.log(`Built ${Object.keys(content).length} localised Eydelstein Digital Lab pages in ${target}`);

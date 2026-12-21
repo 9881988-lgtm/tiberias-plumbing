@@ -1,0 +1,248 @@
+/* Shared inner-page layout. Keep commercial sections and enquiry forms in normal flow. */
+:root{--ed-ink:#111b17;--ed-accent:#d6fb47;--ed-green:#235b46;--ed-line:#c9d2ca;--edge:max(5%,calc((100% - 1320px)/2))}
+.product-header{background:#f6f8f5;border-bottom:1px solid var(--ed-line)}
+.product-header .product-header-inner,.product-section>.product-wrap,.service-rail>.product-wrap,.product-footer>.product-wrap{
+  width:calc(100% - var(--edge)*2)
+}
+.product-header .product-header-inner{min-height:72px}
+.product-brand{font-size:16px;gap:10px;line-height:1.21}
+.product-brand img{border-radius:6px}
+.product-brand small{font-size:12px;margin-top:2px}
+.product-nav,.product-header-tools,.product-header select{font-size:14px}
+.product-header .product-demo{border:1px solid var(--ed-line);border-radius:6px;padding:10px 16px}
+.product-nav a,.product-demo,.product-header select{transition:color .2s,background .2s}
+.product-header .product-demo:hover{background:var(--ed-ink);color:white}
+.product-header a:hover{text-decoration:underline;text-underline-offset:5px}
+main>section[class]:has(>.ed-reel){
+  display:grid;position:relative;isolation:isolate;align-items:center;
+  grid-template-columns:var(--edge) minmax(0,1.02fr) 4% minmax(0,1fr) var(--edge);
+  gap:0;padding:0;color:var(--ed-ink);background-color:#f6f8f5;border-bottom:1px solid var(--ed-line);
+}
+main>section:has(>.ed-reel)>:is(.product-wrap:not(figure),.hero-inner){
+  grid-column:2;grid-row:1;width:100%;padding-block:54px!important;padding-inline:0;min-width:0;margin:0
+}
+main>section:has(>.ed-reel) h1{
+  font-size:62px;font-weight:800;line-height:1.065;
+  color:inherit;letter-spacing:0;text-wrap:balance;max-width:100%;overflow-wrap:anywhere
+}
+main>section:has([data-service=galany-crm]) h1{font-size:86px;direction:ltr;width:fit-content}
+main>section:has([data-service=galany-crm]) h1::after{content:".";color:var(--ed-green)}
+main>section:has(.ed-reel) .eyebrow{display:flex;gap:12px;align-items:center;line-height:1.42;font-size:13px;color:var(--ed-green);margin:0 0 16px;text-transform:none;letter-spacing:0}
+main>section:has(.ed-reel) .eyebrow:before{
+  content:"";width:25px;height:12px;background:var(--ed-accent);transform:skewX(-26deg);border:1px solid #809934;flex:none;margin-inline:3px
+}
+main>section:has(.ed-reel) .breadcrumbs{margin-bottom:34px;line-height:1.5;font-size:13px;overflow-wrap:anywhere}
+.breadcrumbs a:hover{text-decoration:underline}
+main>section:has(.ed-reel) .product-lead{font-size:20px;line-height:1.5;max-width:49ch;margin:18px 0 0}
+main>section:has(.ed-reel) .product-actions{gap:15px 20px;margin-block:26px 0}
+main>section:has(.ed-reel) .product-actions :is(.btn,.hero-enquiry),.service-enquiry .lead-cta,.school-hero .btn,.poster-hero .btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  padding:12px 18px;font-size:15px;line-height:1.38;font-weight:750;letter-spacing:0;border:1px solid transparent;
+  text-align:center;border-radius:6px;background:var(--ed-ink);color:#fff;transition:transform .2s,background-color .2s,color .2s
+}
+main>section:has(.ed-reel) .hero-enquiry+.btn{
+  background:transparent;border:1px solid #99a59c;color:var(--ed-ink)
+}
+main>section:has(.ed-reel) .product-actions :is(.btn,.hero-enquiry):hover,.service-enquiry .lead-cta:hover,.poster-copy .btn:hover,.school-hero .btn:hover{
+  color:var(--ed-ink);background:var(--ed-accent);border-color:#98ae44;transform:translateY(-2px)
+}
+main>section:has(.ed-reel) .text-link{gap:8px;font-size:14px;line-height:1.4;padding-block:6px;border-color:#8b9c8f}
+main>section:has(.ed-reel) .text-link:hover{color:var(--ed-green);border-color:currentColor}
+.ed-reel{grid-column:4;grid-row:1;min-width:0;isolation:isolate;position:relative;align-self:center;padding-block:20px 36px;touch-action:pan-y pinch-zoom}
+.ed-reel [hidden]{display:none!important}
+.ed-screen{position:relative;height:clamp(360px,54svh,535px);max-height:580px;pointer-events:none}
+.ed-screen canvas,.ed-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 13px #182d2226)}
+.ed-screen:not(.rendered) canvas,.ed-screen.rendered img{visibility:hidden}
+.ed-controls{display:flex;align-items:center;gap:9px;border-top:1px solid #a0aea4;margin-top:8px;padding-top:14px}
+.ed-reel button{
+  display:grid;place-items:center;padding:0;flex:none;color:inherit;
+  width:46px;height:46px;border-radius:50%;background:none;border:1px solid #839189;cursor:pointer;
+  transition:background .2s,border-color .2s,transform .22s
+}
+.ed-reel button:hover{transform:translateY(-2px);background:var(--ed-accent);color:var(--ed-ink);border-color:var(--ed-accent)}
+.ed-reel .ed-next{background:var(--ed-accent);color:var(--ed-ink);border-color:#a7c442}
+.ed-reel .ed-next:hover{color:white;background:var(--ed-ink);border-color:white}
+.ed-reel .ed-motion{position:absolute;top:32px;inset-inline-end:0;color:var(--ed-ink);background:#ffffffce;width:42px;height:42px}
+.ed-motion svg{width:16px;height:16px;fill:currentColor}
+.ed-motion:not([data-paused=true]) svg:last-child,.ed-motion[data-paused=true] svg:first-child{display:none}
+[dir=rtl] .ed-controls svg{transform:scaleX(-1)}
+.ed-caption{display:flex;align-items:center;column-gap:18px;flex:1;min-width:0;min-height:52px}
+.ed-caption output{font-size:14px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ed-caption>div{display:grid;align-items:center;min-width:0}
+.ed-reel .ed-caption strong,.ed-reel .ed-caption strong[hidden]{
+  grid-area:1/1;display:block!important;font-weight:750;font-size:17px;line-height:1.32;text-wrap:balance;overflow-wrap:anywhere
+}
+.ed-reel .ed-caption strong[hidden]{visibility:hidden}
+main>section:has(.ed-reel) .product-figure{
+  grid-column:1/-1;background:#132720;display:grid;align-items:center;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);
+  gap:7%;width:100%;margin:0;max-width:none;padding:50px var(--edge);border-top:6px solid var(--ed-accent)
+}
+.product-figure img{grid-column:2;border:0;border-radius:6px}
+.product-figure figcaption{grid-area:1/1;padding:0;font-size:15px;max-width:41ch;line-height:1.55;color:#d8e4df}
+.product-figure figcaption strong{display:block;color:white;font-size:35px;line-height:1.16;margin-bottom:20px;text-wrap:balance}
+.ed-zoom{display:flex;width:fit-content;align-items:center;gap:10px;color:var(--ed-accent);margin-top:26px;font-weight:650}
+.ed-zoom:hover{text-decoration:underline;text-underline-offset:5px}
+.ed-zoom svg{flex:none}
+.product-section{padding-block:72px}
+.product-section h2{font-size:42px;line-height:1.13;font-weight:750;overflow-wrap:anywhere;letter-spacing:0}
+.product-section :is(h3,summary),.service-enquiry a{overflow-wrap:anywhere}
+:is(.product-section,.poster-brief,.wf-example) .btn,.hotel-pdf-links a,.module-link,.capability-list article,.hotel-grid article,.download-grid article,.poster-steps li,.onboarding li,.method{
+  transition:transform .25s ease,background-color .25s,border-color .25s
+}
+@media(hover:hover){
+  :is(.module-link,.download-grid article,.hotel-grid article,.poster-steps li,.onboarding li):hover{
+    transform:translateY(-4px);border-color:#5c9659
+  }
+  .capability-list article:hover,.method:hover{background-color:#eaf1e7}
+  .hotel-pdf-links a:hover,.product-section .btn:hover{transform:translateY(-3px)}
+}
+.product-faq summary{padding-inline-end:8px}
+.product-faq details[open] summary{color:#23543e}
+.product-contact{background:#101c18}
+.product-contact h2{color:white}
+.product-contact .product-phone{font-size:28px;color:var(--ed-accent)}
+.service-enquiry{max-width:none;margin:0;padding:26px var(--edge);gap:20px}
+.service-enquiry a:not(.lead-cta){text-decoration:underline;text-underline-offset:4px}
+.product-footer{border-top:1px solid var(--ed-line)}
+/* Specialist pages retain their photography, documents and booking links. */
+main>section:is(.hotel-hero,.hero):has(>.ed-reel){
+  color:white;background-color:#101e17;min-height:0
+}
+.hotel-hero:has(.ed-reel)::after,main>.hero:has(.ed-reel) .hero-overlay{background:rgba(10,25,20,.8)}
+main>:is(.hotel-hero,.hero):has(.ed-reel) .eyebrow{color:var(--ed-accent)}
+main>:is(.hotel-hero,.hero):has(.ed-reel) .ed-controls{border-color:#b2ccbe80}
+main>.hotel-hero:has(.ed-reel) .product-actions>.hero-enquiry:first-child,main>.hotel-hero:has(.ed-reel) .product-actions>.btn:first-child,
+main>.hero:has(.ed-reel) .button-primary{background:var(--ed-accent);color:var(--ed-ink);border-radius:6px}
+main>.hotel-hero:has(.ed-reel) .hero-enquiry+.btn{color:white}
+main>.hotel-hero:has(.ed-reel) .product-actions .btn:hover{background:white;color:var(--ed-ink)}
+main>.hero:has(.ed-reel) .hero-inner{min-height:0;display:flex;align-items:start}
+main>.hero:has(.ed-reel) :is(h1,.hero-lead,.hero-facts){width:100%;max-width:none}
+main>.hero:has(.ed-reel) .hero-facts{margin-block:26px 0}
+.wf-hero:has(.ed-reel):before{content:none}
+.poster-hero:has(.ed-reel){background-image:none}
+.poster-hero:has(.ed-reel)::after{content:none}
+.poster-hero .poster-copy{width:100%}
+.poster-hero .poster-price{color:var(--ed-green)}
+.poster-hero+.product-section{
+  background:#e6e6dd url(assets/tiberias-posters.jpg) right center/cover no-repeat;
+  position:relative;isolation:isolate
+}
+.poster-hero+.product-section:before{position:absolute;inset:0;content:"";background:#0b211cda;z-index:-1}
+.poster-hero+.product-section :is(h2,h3,p){color:white}
+main>.school-hero:has(.ed-reel) h1{font-family:var(--font);color:var(--ed-green)}
+.school-price h2{color:var(--ed-accent)}
+.product-section .school-teacher img{width:120px;height:120px;object-fit:cover}
+.product-header :is(.poster-locales,.wf-languages,.school-langs){max-width:100%;flex-wrap:wrap}
+.product-header :is(.poster-locales,.wf-languages,.school-langs) a{min-height:40px;display:inline-flex;align-items:center}
+.product-header-inner:has(:is(.poster-locales,.wf-languages,.school-langs)){flex-wrap:wrap;padding-block:9px;row-gap:4px}
+main>section:is(.auto-hero,.dental-hero):has(.ed-reel){grid-template-rows:auto auto 1fr auto;align-items:start;padding-top:40px}
+main>:is(.auto-hero,.dental-hero):has(.ed-reel) :is(.product-wrap,.auto-hero-grid,.dental-hero-grid){display:contents}
+main>:is(.auto-hero,.dental-hero) :is(.breadcrumbs,.product-wrap>.eyebrow,.auto-hero-grid>div,.dental-hero-grid>div){grid-column:2;min-width:0}
+main>:is(.auto-hero,.dental-hero) :is(.auto-hero-grid>div,.dental-hero-grid>div){padding-bottom:42px}
+main>:is(.auto-hero,.dental-hero) .ed-reel{grid-row:1/4;padding-top:0}
+main>:is(.auto-hero,.dental-hero) #pricing{
+  grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px 6%;
+  padding:36px var(--edge);border:none;background:#162e25;color:white
+}
+main #pricing:is(.auto-price-card,.dental-price-card) :is(p,hr){margin:0}
+main #pricing:is(.auto-price-card,.dental-price-card) :is(hr,.eyebrow:before){display:none}
+main #pricing:is(.auto-price-card,.dental-price-card) :is(.eyebrow,.product-note,.product-actions){grid-column:1/-1;color:var(--ed-accent)}
+main #pricing:is(.auto-price-card,.dental-price-card) p:has(strong){font-size:18px;line-height:1.4}
+main #pricing:is(.auto-price-card,.dental-price-card) p:nth-of-type(3){grid-row:3;grid-column:1}
+main #pricing:is(.auto-price-card,.dental-price-card) .product-note{color:#b9cabe}
+main #pricing .offer-downloads .btn{background:var(--ed-accent);color:var(--ed-ink)}
+main #pricing .offer-downloads .btn:hover{background:white}
+/* No moving decoration beside the enquiry fields, policies or video controls. */
+body:has(.top) .top{border-color:var(--ed-line)}
+.contacts h1,.funnel h1{color:var(--ed-ink);font-size:56px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
+:is(.funnel,.contacts) h1:after{content:"";display:inline-block;width:16px;height:16px;background:var(--ed-accent);border:1px solid #a6c731;margin-inline-start:9px;transform:skew(-18deg)}
+.contacts .advisor{background:#ecf2eb;border-color:var(--ed-green)}
+.contacts .method:hover{transform:translateX(3px)}
+.funnel :is(input,textarea,select){border-radius:5px}
+.funnel .primary{border-radius:6px;background:var(--ed-accent);color:var(--ed-ink)}
+body:has(>main>header h1){background:#f6f8f5;color:var(--ed-ink);margin:0}
+main:has(>header h1)>header{background:#152c24;border-radius:0;color:white;border-bottom:6px solid var(--ed-accent);overflow-wrap:anywhere}
+main:has(>header h1)>section{background:none;box-shadow:none;border-radius:0;border-bottom:1px solid var(--ed-line);padding:22px 0;overflow-wrap:anywhere}
+.film-width .chapter-info h2{color:var(--ed-accent)}
+.cinema ol a:not([aria-current]):hover{background:#1b2a21}
+@media(max-width:1250px){
+  main>section:has(>.ed-reel) h1{font-size:52px}
+  main>section:has([data-service=galany-crm]) h1{font-size:68px}
+  main>section:has(.ed-reel) .product-lead{font-size:18px}
+  .product-header .product-header-inner{gap:16px}
+  .product-nav{gap:14px;font-size:13px}
+  .ed-screen{height:400px}
+  .ed-caption{column-gap:10px}
+  .ed-reel .ed-caption strong{font-size:16px}
+}
+@media(max-width:1030px){
+  main>section:has(>.ed-reel) h1{font-size:44px}
+  main>section:has([data-service=galany-crm]) h1{font-size:56px}
+  .product-header .product-nav{display:none}
+  .product-section h2,.product-figure figcaption strong{font-size:32px}
+  .ed-screen{height:335px}
+  .ed-caption{display:block}
+  .ed-caption output{font-size:12px}
+}
+@media(max-width:840px){
+  main>section:is(.auto-hero,.dental-hero):has(.ed-reel){padding-top:30px}
+  main>:is(.auto-hero,.dental-hero) .ed-reel{grid-row:4}
+  main>:is(.auto-hero,.dental-hero) :is(.auto-hero-grid>div,.dental-hero-grid>div){padding-bottom:8px}
+  main>section[class]:has(>.ed-reel){display:grid;grid-template-columns:var(--edge) minmax(0,1fr) var(--edge)}
+  main>section:has(>.ed-reel)>:is(.product-wrap:not(figure),.hero-inner){padding-block:32px 0!important}
+  .ed-reel{grid-column:2;grid-row:2;padding:0 0 24px}
+  .ed-screen{height:300px}
+  .ed-controls{margin-top:0;padding-top:10px}
+  .ed-reel .ed-motion{top:15px}
+  main>section:has(.ed-reel) .breadcrumbs{margin-bottom:18px}
+  .product-intro:has(.product-figure) .breadcrumbs span:nth-last-child(-n+2){display:none}
+  main>section:has(.ed-reel) .product-actions{margin-block:17px 0;gap:10px 15px}
+  main>section:has(.ed-reel) .product-figure{padding-block:32px;grid-template-columns:1fr;gap:22px}
+  .product-figure img{grid-area:2/1}
+  .product-figure figcaption{max-width:62ch}
+  .product-figure figcaption strong{font-size:27px;margin-bottom:10px}
+  .ed-zoom{margin-top:14px}
+  .product-section{padding-block:42px}
+}
+@media(max-width:660px){
+  .contacts h1,.funnel h1{font-size:38px}
+  main>:is(.auto-hero,.dental-hero) #pricing{display:block;padding-block:28px}
+  main #pricing:is(.auto-price-card,.dental-price-card) p{margin-bottom:12px}
+  .product-section .school-teacher img{width:70px;height:70px}
+  .school-teacher h2{font-size:23px}
+  .product-header :is(.poster-locales,.wf-languages,.school-langs){gap:2px 12px}
+  .product-header .product-header-inner{min-height:62px;gap:0 10px;flex-wrap:wrap}
+  .product-brand{font-size:13px;gap:8px}
+  main>section:has(>.ed-reel) h1{font-size:38px}
+  main>section:has([data-service=galany-crm]) h1{font-size:48px}
+  main>section:has(.ed-reel) .product-lead{font-size:17px;margin-top:13px}
+  main>section:has(.ed-reel) .eyebrow{font-size:12px;margin-bottom:10px}
+  main>section:has(.ed-reel) .product-actions :is(.btn,.hero-enquiry){padding:10px 12px;font-size:14px;min-height:44px}
+  main>section:has(.ed-reel) .text-link{font-size:13px}
+  .ed-screen{height:253px}
+  .ed-controls{gap:7px}
+  .ed-caption{line-height:1.25}
+  .ed-reel .ed-caption strong{font-size:15px;min-height:40px}
+  .product-section h2{font-size:29px}
+  .product-contact .product-phone{font-size:24px}
+}
+@media(min-width:375px) and (max-width:470px){
+  main>section:has([data-service=galany-crm]) .product-actions{column-gap:10px}
+  main>section:has([data-service=galany-crm]) .product-actions :is(.btn,.hero-enquiry){font-size:13px;padding-inline:10px}
+}
+@media(max-width:370px){
+  main>section:has(>.ed-reel) h1{font-size:32px}
+  main>section:has([data-service=galany-crm]) h1{font-size:41px}
+  .product-brand{font-size:12px}
+  .product-header .product-header-inner{padding-block:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ed-screen{animation:ed-arrive .75s cubic-bezier(.2,.67,.3,1)}
+  @keyframes ed-arrive{from{opacity:.4;transform:translateY(24px) rotate(-5deg)}}
+  .product-faq details[open] p,.advisor:not([hidden]),.enquiry-receipt:not([hidden]){animation:ed-in .34s ease-out}
+  @keyframes ed-in{from{opacity:.5;transform:translateY(9px)}}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ed-reel *,.product-section *,.product-intro *,.method,.product-header *{transition:none!important;animation:none!important}
+}

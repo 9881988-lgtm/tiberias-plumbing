@@ -133,7 +133,7 @@
 </script>
   <link rel="stylesheet" href="../service-studio.css?v=20261119-services">
 <script defer data-edl-analytics src="../analytics.js?v=2"></script>
-</head>
+<!-- ED:start --><link rel="stylesheet" href="../inside.css?v=1"><script id="ed-locales" type="application/json">{"labels":{"ru":["Назад","Дальше","Приостановить движение","Включить движение","Возможности","Бронирования в CRM","Открыть снимок интерфейса"],"he":["הקודם","הבא","השהיית התנועה","הפעלת התנועה","יכולות","הזמנות במערכת CRM","פתיחת צילום המסך"],"en":["Previous","Next","Pause motion","Resume motion","Highlights","Reservations in the CRM","Open screenshot"],"fr":["Précédent","Suivant","Suspendre l’animation","Relancer l’animation","Aperçu","Les réservations dans le CRM","Ouvrir la capture"],"el":["Προηγούμενο","Επόμενο","Παύση κίνησης","Συνέχιση κίνησης","Δυνατότητες"]},"captions":{"art":["voice","stack","check"],"ru":["Входящий звонок","Контекст из CRM","Проверка результата"],"he":["שיחה נכנסת","מידע מכרטיס הלקוח","בדיקת התוצאה"],"en":["Incoming call","Customer history in the CRM","Outcome verification"],"fr":["Appel entrant","Contexte du client dans le CRM","Vérification du résultat"]}}</script><script type="module" src="../inside.js?v=1"></script><!-- ED:end --></head>
   <body>
     <header class="site-header">
       <a class="brand" href="../" aria-label="Eydelstein Digital Lab home">
@@ -173,7 +173,13 @@
             <span><strong>1</strong><small data-i18n="factPilot">קו ראשון לפיילוט מבוקר</small></span>
           </div>
         </div>
-      </section>
+      <!-- ED:start --><div class="ed-reel" data-service="ai-call-center" data-art="voice stack check" aria-label="יכולות" role="region">
+    <div class="ed-screen" aria-hidden="true"><img alt="" width="820" height="820" src="../assets/editions/voice.webp"><canvas></canvas></div>
+    <button class="ed-motion" type="button" hidden data-stop="השהיית התנועה" data-run="הפעלת התנועה" title="השהיית התנועה" aria-label="השהיית התנועה"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></svg><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></button>
+    <div class="ed-controls"><div class="ed-caption" aria-live="polite" aria-atomic="true">
+      <output dir="ltr">01 / 03</output><div><strong>שיחה נכנסת</strong><strong hidden>מידע מכרטיס הלקוח</strong><strong hidden>בדיקת התוצאה</strong></div>
+    </div><button type="button" class="ed-prev" aria-label="הקודם" title="הקודם"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button><button type="button" class="ed-next" aria-label="הבא" title="הבא"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button></div>
+  </div><!-- ED:end --></section>
 
       <section class="signal-strip" aria-label="Core promise">
         <div class="inner signal-grid">
