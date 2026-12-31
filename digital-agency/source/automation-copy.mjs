@@ -1,7 +1,7 @@
 export const films = {
-  he: {id:'BCzyrJkq_5w', name:'עברית', duration:194, times:[0,15,35,53,80,103,138,162]},
-  ru: {id:'OMjUYvCfceA', name:'Русский', duration:187, times:[0,13,36,55,80,102,133,152]},
-  en: {id:'CHjZVvvCs1k', name:'English', duration:154, times:[0,10,28,44,67,86,110,127]}
+  he: {id:'CPC5wIMG2zM', name:'עברית', duration:194, times:[0,15,35,53,80,103,138,162]},
+  ru: {id:'8H9Bq4aFjmg', name:'Русский', duration:187, times:[0,13,36,55,80,102,133,152]},
+  en: {id:'9CDrSkQSU90', name:'English', duration:154, times:[0,10,28,44,67,86,110,127]}
 };
 export const copy = {
   ru: {

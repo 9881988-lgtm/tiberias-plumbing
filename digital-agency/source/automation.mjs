@@ -37,7 +37,7 @@ export async function buildAutomation(target,site,icon,e){
     const schema={'@context':'https://schema.org','@graph':[org,{'@type':'Service',name:t.title,url,description:t.desc,provider:{'@id':org['@id']},subjectOf:Object.entries(films).map(([code,f])=>({
       '@type':'VideoObject',name:copy[code].movie+' | Golani CRM',inLanguage:code,description:copy[code].desc,
       url:'https://youtu.be/'+f.id,embedUrl:'https://www.youtube-nocookie.com/embed/'+f.id,
-      thumbnailUrl:site+'ai-automation/'+poster(code),duration:'PT'+f.duration+'S',uploadDate:'2026-12-30'
+      thumbnailUrl:site+'ai-automation/'+poster(code),duration:'PT'+f.duration+'S',uploadDate:'2026-12-31'
     }))}]};
     const arrow=icon('ArrowUpRight','flow-arrow');
     const btn=(href,text,ico='ArrowUpRight')=>`<a class="action" href="${href}">${e(text)} ${icon(ico,ico==='ArrowUpRight'?'flow-arrow':'')}</a>`;
