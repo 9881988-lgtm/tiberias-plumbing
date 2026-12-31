@@ -1,3 +1,4 @@
+import { copy as automation } from './automation-copy.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { story, cuts, scenes } from './hotel-story.mjs';
@@ -81,7 +82,7 @@ ${alternates}
 <a class="youtube" href="${yt}" target="_blank" rel="noopener">${icon('Play')}${e(t.full)}${icon('ArrowUpRight')}</a>
 <noscript>${t.chapters.map(([name],i)=>`<a href="${media}${i+1}.mp4">${e(name)}</a>`).join('<br>')}</noscript></aside></div>
 <section class="pilot"><p>${e(t.note)}</p><a class="btn btn-light" href="${request}">${e(t.pilot)}${icon('ArrowUpRight')}</a></section>
-<footer><a href="${rel}galany-crm/${sub}">Galany CRM</a><a href="${rel+sub}#services">${e(t.projects[7])}</a><a href="tel:+972555071400" dir="ltr">+972 55 507 1400</a></footer>
+<footer><a href="${rel}ai-automation/${sub}">${e(automation[lang].hotel)}</a><a href="${rel}galany-crm/${sub}">Galany CRM</a><a href="${rel+sub}#services">${e(t.projects[7])}</a><a href="tel:+972555071400" dir="ltr">+972 55 507 1400</a></footer>
 </main></body></html>`;
    await writeFile(join(container,'index.html'),html);
    for(const slug of ['hotel-secretary','galany-crm','hotel-consulting']){

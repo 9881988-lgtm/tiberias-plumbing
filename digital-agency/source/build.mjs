@@ -1,3 +1,4 @@
+import { buildAutomation, automationEntry } from './automation.mjs';
 import { story } from './hotel-story.mjs';
 import { buildFilm, highlights } from './hotel-pages.mjs';
 import { buildEditions } from './editions.mjs';
@@ -95,6 +96,7 @@ function render(lang, t) {
   ${crmPlans[lang] ? `<link rel="stylesheet" href="${rel}crm-plans.css?v=20261102-crm">` : ''}
   <link rel="stylesheet" href="${rel}studio.css?v=20261121-readable">
   <link rel="stylesheet" href="${rel}lab.css?v=1">
+  <link rel="stylesheet" href="${rel}ai-automation/entry.css?v=1">
   <script type="module" src="${rel}lab.js?v=1"></script>
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18222920780"></script>
@@ -115,6 +117,7 @@ function render(lang, t) {
     <div class="wrap hero-inner"><p class="eyebrow"><span class="studio-key" aria-hidden="true"></span>${e(s.location)}</p><h1 id="hero-title"><span>Eydelstein</span> <span class="digital">Digital Lab.</span></h1><p class="hero-lead">${e(s.lead)}</p><div class="hero-actions"><a class="btn" href="#contact">${e(t.heroCta)}${arrow()}</a><a class="film-start" href="${rel}hotel-crm/${pathFor(lang)}">${icon('Play')}<span>${e(film.demo)}</span><small dir="ltr">04:40</small></a></div></div>
   </section>
   <div class="capability-strip"><div class="wrap strip-inner">${t.heroNote.split(' / ').map(item=>`<span>${e(item)}</span>`).join(icon('Asterisk'))}</div></div>
+  ${automationEntry(lang,rel,icon,e)}
   ${highlights(lang,rel,icon,e)}
   <section class="section work" id="work"><div class="wrap"><div class="section-head"><div><p class="eyebrow">${e(t.workLabel)}</p><h2 class="preline">${e(s.work)}</h2></div></div>
     <div class="project-grid">
@@ -208,6 +211,7 @@ if (!designOnly) await writeFile(join(target,'sitemap.xml'),sitemap);
 execFileSync('python3',[join(here,'service-layout.py'),target]);
 }
 }
+await buildAutomation(target,rootURL,icon,e);
 await buildFilm(target,rootURL,icon,e);
 await buildEditions(target);
 execFileSync('python3',[join(here,'analytics-layout.py'),target]);

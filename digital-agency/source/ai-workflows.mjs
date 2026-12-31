@@ -1,3 +1,4 @@
+import { copy as automation } from './automation-copy.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { workflows } from './ai-workflows-copy.mjs';
@@ -38,7 +39,7 @@ ${locales.map(([code])=>`<link rel="alternate" hreflang="${tag(code)}" href="${s
 <main id="main"><section class="wf-hero"><div class="product-wrap">
 <a class="wf-back" href="${home}#services">${e(t.back)}</a>
 <h1>${e(t.title)}</h1><p class="product-lead">${e(t.lead)}</p>
-<div class="product-actions"><a class="btn" href="${cta}">${e(t.cta)}</a><a class="text-link" href="#use-cases">${e(t.browse)}</a></div>
+<div class="product-actions"><a class="btn" href="${cta}">${e(t.cta)}</a><a class="text-link" href="#use-cases">${e(t.browse)}</a><a class="text-link" href="${base}ai-automation/${local}">${e(automation[lang].hotel)} ↗</a></div>
 </div></section>
 <section class="product-section wf-example"><div class="product-wrap"><p class="eyebrow">${e(t.example)}</p><h2>${e(t.flow)}</h2>
 <ol class="wf-steps">${t.steps.map(([name,body])=>`<li><h3>${e(name)}</h3><p>${e(body)}</p></li>`).join('')}</ol></div></section>
