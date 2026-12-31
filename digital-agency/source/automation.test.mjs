@@ -28,6 +28,16 @@ for(const [lang,t] of Object.entries(copy)){
       assert.ok(statSync(url).size>0,link);
     }
   });
+  test('Public YouTube channel in the footer and organization metadata · '+lang,()=>{
+    const channel='https://www.youtube.com/@EdelsteinDigitalLab';
+    for(const page of [read(sub+'index.html'),html]){
+      const link=page.match(/<footer[^>]*>[\s\S]*?<a [^>]*data-youtube-channel[^>]*>/)?.[0];
+      assert.ok(link?.includes('href="'+channel+'"'));
+      const graph=JSON.parse(page.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1])['@graph'];
+      const org=graph.find(node=>node['@id']?.endsWith('#organization'));
+      assert.ok(org.sameAs.includes(channel));
+    }
+  });
   test('Presentation languages and chapter links · '+lang,()=>{
     const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1])['@graph'];
     const videos=graph.find(n=>n['@type']==='Service').subjectOf;

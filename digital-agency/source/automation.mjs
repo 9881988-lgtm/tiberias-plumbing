@@ -3,6 +3,8 @@ import { join,resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { copy,films } from './automation-copy.mjs';
 
+export const youtubeHandle = '@EdelsteinDigitalLab';
+export const youtubeChannel = 'https://www.youtube.com/' + youtubeHandle;
 const brand='Eydelstein Digital Lab';
 const names={he:'עברית',ru:'Русский',en:'English',fr:'Français'};
 const locales=Object.keys(names);
@@ -33,7 +35,7 @@ export async function buildAutomation(target,site,icon,e){
     const marker=base+'assets/edelstein-lab-digital-mark.svg';
     const direct='https://youtu.be/'+film.id;
     const request=slug=>base+'request/'+sub+'?product='+slug+'&amp;intent=order';
-    const org={'@type':'Organization','@id':site+'#organization',name:brand,url:site,telephone:'+972-55-507-1400',email:'9881988@gmail.com',logo:site+'assets/edelstein-lab-digital-mark.svg'};
+    const org={'@type':'Organization','@id':site+'#organization',name:brand,url:site,sameAs:[youtubeChannel],telephone:'+972-55-507-1400',email:'9881988@gmail.com',logo:site+'assets/edelstein-lab-digital-mark.svg'};
     const schema={'@context':'https://schema.org','@graph':[org,{'@type':'Service',name:t.title,url,description:t.desc,provider:{'@id':org['@id']},subjectOf:Object.entries(films).map(([code,f])=>({
       '@type':'VideoObject',name:copy[code].movie+' | Golani CRM',inLanguage:code,description:copy[code].desc,
       url:'https://youtu.be/'+f.id,embedUrl:'https://www.youtube-nocookie.com/embed/'+f.id,
@@ -105,7 +107,7 @@ ${[...locales,'x-default'].map(code=>`<link rel="alternate" hreflang="${hreflang
     <div><p>${e(t.pilotBody)}</p><small>${e(t.note)}</small></div>
   </div></section>
 </main>
-<footer class="rail"><nav class="versions" aria-label="${e(t.versions)}"><strong>${e(t.versions)}</strong>${Object.entries(films).map(([l,f])=>out('https://youtu.be/'+f.id,f.name,'lang="'+l+'"')).join('')}</nav>
+<footer class="rail"><nav class="versions" aria-label="${e(t.versions)}"><strong>${e(t.versions)}</strong>${Object.entries(films).map(([l,f])=>out('https://youtu.be/'+f.id,f.name,'lang="'+l+'"')).join('')}${out(youtubeChannel,youtubeHandle,'dir="ltr" data-youtube-channel')}</nav>
 <div class="foot"><a href="${home}" dir="ltr">Eydelstein Digital Lab</a><a href="${base}hotel-consulting/${sub}">${e(t.hotelInfo)}</a><a href="tel:+972555071400" dir="ltr">+972 55 507 1400</a><a href="mailto:9881988@gmail.com">9881988@gmail.com</a></div></footer>
 </body></html>`;
     await mkdir(dest,{recursive:true});
